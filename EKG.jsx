@@ -205,7 +205,7 @@ var CASES=[
       'V4':{stE:.28,q:[-.15,.175,.010],r:[.55,.20,.012],t:[.50,.36,.05]},
       'II':{stD:-.10},'III':{stD:-.14},'aVF':{stD:-.12},
     }),
-    summary:'✅ **Case Complete: Acute Anterior STEMI**\n\n• Rate: ~75, NSR\n• ST elevation: V1-V4 (max V2-V3)\n• Reciprocal depression: II, III, aVF\n• Culprit: LAD - "the widow-maker"\n• Action: Cath lab NOW\n\n💡 **Pearl:** Anterior STEMIs carry the largest territory at risk. Hyperacute T waves in V2-V3 can precede the elevation - look for them.',
+    summary:'**Case Complete: Acute Anterior STEMI**\n\n• Rate: ~75, NSR\n• ST elevation: V1-V4 (max V2-V3)\n• Reciprocal depression: II, III, aVF\n• Culprit: LAD - "the widow-maker"\n• Action: Cath lab NOW\n\nPearl: ** Anterior STEMIs carry the largest territory at risk. Hyperacute T waves in V2-V3 can precede the elevation - look for them.',
     steps:[
       {prompt:'54-year-old man, crushing chest pain for 45 minutes, diaphoretic, smoker. EKG is up.\n\nRate and rhythm first. Go.',
         check:function(i){var l=i.toLowerCase();var rt=/7[0-9]|80|seventy/.test(l);var rh=/sinus|regular|nsr|normal/.test(l);return rt&&rh?'y':rt||rh?'p':'n'},
@@ -229,7 +229,7 @@ var CASES=[
         give:'Acute anterior STEMI.'},
       {prompt:'Which artery - and what do people call it? Then tell me what happens next.',
         check:function(i){var l=i.toLowerCase();var a=/lad|left anterior descending|widow/.test(l);var c=/cath|pci|stent|intervent/.test(l);return a&&c?'y':a||c?'p':'n'},
-        y:'LAD - the widow-maker - and the cath lab, now. Exactly.\n\n🎉 Strong work.',p:'I need the artery AND the intervention.',
+        y:'LAD - the widow-maker - and the cath lab, now. Exactly.\n\nStrong work.',p:'I need the artery AND the intervention.',
         n:'V1-V4 is the anterior wall. Which artery runs down the front? And this is a STEMI - where does he go?',
         give:'Left anterior descending - the "widow-maker." Activate the cath lab immediately.'},
     ],
@@ -246,7 +246,7 @@ var CASES=[
       'I':{stD:-.12},'aVL':{stD:-.20,t:[-.18,.38,.035]},
       'V1':{stE:.12,t:[.15,.38,.04]},
     }),
-    summary:'✅ **Case Complete: Inferior STEMI with RV Involvement**\n\n• ST elevation: II, III, aVF (III > II)\n• Reciprocal depression: I, aVL\n• V1 elevation → right ventricle\n• Culprit: proximal RCA\n• Action: right-sided leads (V4R), NO nitrates, fluids, cath lab\n\n💡 **Pearl:** Hypotension after nitroglycerin in an inferior STEMI is the classic tell of RV involvement - that ventricle is preload-dependent.',
+    summary:'**Case Complete: Inferior STEMI with RV Involvement**\n\n• ST elevation: II, III, aVF (III > II)\n• Reciprocal depression: I, aVL\n• V1 elevation → right ventricle\n• Culprit: proximal RCA\n• Action: right-sided leads (V4R), NO nitrates, fluids, cath lab\n\nPearl: ** Hypotension after nitroglycerin in an inferior STEMI is the classic tell of RV involvement - that ventricle is preload-dependent.',
     steps:[
       {prompt:'61-year-old woman. Chest pain, lightheaded - and her pressure crashed to 84/50 after a nitro at home. Remember that.\n\nStart with the ST survey. Go.',
         check:function(i){var l=i.toLowerCase();var e=/elevat/.test(l);var f=/ii|iii|avf|inferior/.test(l);return e&&f?'y':e||f?'p':'n'},
@@ -270,7 +270,7 @@ var CASES=[
         give:'Inferior STEMI with RV involvement - proximal RCA territory.'},
       {prompt:'Management. Three things - one lead set, one drug class to avoid, one destination.',
         check:function(i){var l=i.toLowerCase();var r=/v4r|right.?sided|right sided lead/.test(l);var n2=/no nitro|avoid nitro|hold nitro|no ntg/.test(l);var c=/cath|pci/.test(l);return(r?1:0)+(n2?1:0)+(c?1:0)>=2?'y':(r||n2||c)?'p':'n'},
-        y:'Right-sided leads, no more nitrates - fluids for the pressure - and the cath lab.\n\n🎉 That V1 catch saves lives.',p:'More - leads, the drug to avoid, and where she goes.',
+        y:'Right-sided leads, no more nitrates - fluids for the pressure - and the cath lab.\n\nThat V1 catch saves lives.',p:'More - leads, the drug to avoid, and where she goes.',
         n:'Confirm with V4R. Nitrates are now contraindicated - the RV needs preload; give fluids. And activate the cath lab.',
         give:'Get right-sided leads (V4R), avoid nitrates and support preload with fluids, and activate the cath lab.'},
     ],
@@ -286,7 +286,7 @@ var CASES=[
       'V5':{stE:.22,t:[.45,.36,.05]},'V6':{stE:.20,t:[.40,.36,.045]},
       'II':{stD:-.08},'III':{stD:-.14},'aVF':{stD:-.11},
     }),
-    summary:'✅ **Case Complete: Lateral STEMI**\n\n• ST elevation: I, aVL, V5, V6\n• Reciprocal depression: II, III, aVF\n• Culprit: circumflex (or a diagonal branch for high-lateral)\n• Action: Cath lab\n\n💡 **Pearl:** The lateral wall is the circumflex\'s home turf - and circumflex infarcts are the ones most often electrocardiographically quiet. When you do see them, move.',
+    summary:'**Case Complete: Lateral STEMI**\n\n• ST elevation: I, aVL, V5, V6\n• Reciprocal depression: II, III, aVF\n• Culprit: circumflex (or a diagonal branch for high-lateral)\n• Action: Cath lab\n\nPearl: ** The lateral wall is the circumflex\'s home turf - and circumflex infarcts are the ones most often electrocardiographically quiet. When you do see them, move.',
     steps:[
       {prompt:'58-year-old man, an hour of chest pain into the left arm, hypertensive and diabetic.\n\nRate, rhythm, then straight into the ST survey. Go.',
         check:function(i){var l=i.toLowerCase();var e=/elevat/.test(l);var f=/avl|v5|v6|lateral|\bi\b/.test(l);return e&&f?'y':e||f?'p':'n'},
@@ -309,7 +309,7 @@ var CASES=[
         give:'Lateral STEMI - circumflex culprit. Cath lab.'},
       {prompt:'Last one. Circumflex occlusions are famous for something on the 12-lead. What is it, and why does it matter?',
         check:function(i){var l=i.toLowerCase();return/silent|quiet|normal|miss|subtle|non.?diagnostic|electrocardiographically/.test(l)?'y':'n'},
-        y:'They can be electrically silent - a normal-looking ECG with a dying lateral wall. High suspicion beats a reassuring tracing.\n\n🎉 Well read.',
+        y:'They can be electrically silent - a normal-looking ECG with a dying lateral wall. High suspicion beats a reassuring tracing.\n\nWell read.',
         n:'Of the three majors, the circumflex is the one that most often occludes WITHOUT diagnostic ST elevation. What does that do to your trust in a "normal" ECG?',
         give:'Circumflex occlusions are often electrocardiographically silent - ongoing ischemic pain with a non-diagnostic ECG still deserves urgent cardiology.'},
     ],
@@ -326,7 +326,7 @@ var CASES=[
       'V3':{stD:-.18,r:[.80,.20,.012],s:[-.25,.225,.010]},
       'II':{stE:.06},'III':{stE:.08},'aVF':{stE:.07},
     }),
-    summary:'✅ **Case Complete: Posterior STEMI**\n\n• V1-V3: marked ST depression + tall R waves + upright T\n• That triad is a MIRROR of posterior elevation\n• Confirm: posterior leads V7-V9\n• Culprit: circumflex or RCA (posterolateral branches)\n• Action: treat as STEMI - cath lab\n\n💡 **Pearl:** Flip the paper over: anterior depression with tall R waves IS the posterior elevation. "No STEMI" on the front of the chest is not "no STEMI."',
+    summary:'**Case Complete: Posterior STEMI**\n\n• V1-V3: marked ST depression + tall R waves + upright T\n• That triad is a MIRROR of posterior elevation\n• Confirm: posterior leads V7-V9\n• Culprit: circumflex or RCA (posterolateral branches)\n• Action: treat as STEMI - cath lab\n\nPearl: ** Flip the paper over: anterior depression with tall R waves IS the posterior elevation. "No STEMI" on the front of the chest is not "no STEMI."',
     steps:[
       {prompt:'66-year-old woman. Two hours of chest heaviness and nausea. Triage already stamped it "no STEMI."\n\nYour job is to decide if they\'re right. Start with the ST survey - everywhere.',
         check:function(i){var l=i.toLowerCase();return/depress/.test(l)&&/v1|v2|v3|anterior|precordial|septal/.test(l)?'y':/depress|no elevat|nothing/.test(l)?'p':'n'},
@@ -350,7 +350,7 @@ var CASES=[
         give:'Place posterior leads V7-V9 - elevation ≥0.5mm there confirms posterior STEMI.'},
       {prompt:'Triage said "no STEMI." Final call - what happens to this patient, and which vessels are on your list?',
         check:function(i){var l=i.toLowerCase();var c=/cath|pci|stemi pathway|activate/.test(l);var a=/circumflex|lcx|rca/.test(l);return c&&a?'y':c||a?'p':'n'},
-        y:'Cath lab, circumflex or RCA territory. Triage was wrong - and you caught it.\n\n🎉 This is the one everyone misses. You didn\'t.',p:'Destination AND culprit vessels.',
+        y:'Cath lab, circumflex or RCA territory. Triage was wrong - and you caught it.\n\nThis is the one everyone misses. You didn\'t.',p:'Destination AND culprit vessels.',
         n:'A posterior STEMI is a STEMI. Where does she go, and which arteries feed the posterior wall?',
         give:'Activate the cath lab - posterior STEMI, circumflex or RCA culprit. "No STEMI" on the front of the chest is not "no STEMI."'},
     ],
@@ -375,7 +375,7 @@ var CASES=[
       'V5':{p:[0,.10,.01],q:[0,.05,.001],r:[.70,.12,.05],s:[-.70,.24,.055],t:[0,.30,.01]},
       'V6':{p:[0,.10,.01],q:[0,.05,.001],r:[.60,.12,.05],s:[-.75,.24,.055],t:[0,.30,.01]},
     },{noP:true,cyc:.36,noise:.010}),
-    summary:'✅ **Case Complete: Monomorphic Ventricular Tachycardia**\n\n• Rate: ~165, regular\n• QRS: very wide, uniform beat-to-beat\n• No visible P waves; positive aVR\n• Substrate: ischemic cardiomyopathy (scar)\n• Action: pads on; amiodarone if stable, synchronized cardioversion the moment he isn\'t\n\n💡 **Pearl:** Wide-complex tachycardia in a patient with prior MI is VT until proven otherwise - treat the patient, not your doubt.',
+    summary:'**Case Complete: Monomorphic Ventricular Tachycardia**\n\n• Rate: ~165, regular\n• QRS: very wide, uniform beat-to-beat\n• No visible P waves; positive aVR\n• Substrate: ischemic cardiomyopathy (scar)\n• Action: pads on; amiodarone if stable, synchronized cardioversion the moment he isn\'t\n\nPearl: ** Wide-complex tachycardia in a patient with prior MI is VT until proven otherwise - treat the patient, not your doubt.',
     steps:[
       {prompt:'70-year-old, old infarcts, EF 30%. Palpitations and nearly passed out. BP 92/60 but he\'s talking to you.\n\nFirst impression - rate and regularity. Go.',
         check:function(i){var l=i.toLowerCase();var rt=/1[4-8][0-9]|fast|tach/.test(l);var rg=/regular/.test(l);return rt&&rg?'y':rt||rg?'p':'n'},
@@ -398,7 +398,7 @@ var CASES=[
         give:'Monomorphic ventricular tachycardia - and any wide-complex tachycardia gets treated as VT until proven otherwise.'},
       {prompt:'He still has a pulse and a pressure of 92. Management - now, and if he deteriorates.',
         check:function(i){var l=i.toLowerCase();var s=/amiodarone|procainamide|antiarrhythm/.test(l);var u=/cardiovert|shock|synchroniz/.test(l);return s&&u?'y':s||u?'p':'n'},
-        y:'Pads on, amiodarone while he\'s stable - synchronized cardioversion the second he isn\'t.\n\n🎉 Clean case.',p:'Two arms: the stable plan AND the unstable trigger.',
+        y:'Pads on, amiodarone while he\'s stable - synchronized cardioversion the second he isn\'t.\n\nClean case.',p:'Two arms: the stable plan AND the unstable trigger.',
         n:'Stable VT with a pulse: antiarrhythmic (amiodarone). Any instability - pressure, mentation, pain: synchronized cardioversion. And pads go on NOW either way.',
         give:'Pads on immediately. Amiodarone infusion while stable; synchronized cardioversion at the first sign of deterioration.'},
     ],
@@ -410,7 +410,7 @@ var CASES=[
     dxLabel:'Complete (third-degree) heart block',
     clinical:'78F • Syncope this morning • "Dizzy all week" • On metoprolol • HR 40 • BP 104/62',
     params:mkP({},{cyc:1.5,pCyc:.75}),
-    summary:'✅ **Case Complete: Complete (Third-Degree) Heart Block**\n\n• Atrial rate ~80, ventricular rate ~40 - independent\n• P waves march through; PR completely variable\n• Narrow escape → junctional pacemaker\n• Action: pads on, hold AV-nodal blockers, pacing pathway (transcutaneous → transvenous → permanent)\n\n💡 **Pearl:** The diagnosis is a RELATIONSHIP finding - two regular rhythms ignoring each other. Map every P and every QRS before you call anything.',
+    summary:'**Case Complete: Complete (Third-Degree) Heart Block**\n\n• Atrial rate ~80, ventricular rate ~40 - independent\n• P waves march through; PR completely variable\n• Narrow escape → junctional pacemaker\n• Action: pads on, hold AV-nodal blockers, pacing pathway (transcutaneous → transvenous → permanent)\n\nPearl: ** The diagnosis is a RELATIONSHIP finding - two regular rhythms ignoring each other. Map every P and every QRS before you call anything.',
     steps:[
       {prompt:'78-year-old, syncope this morning, dizzy for a week, on metoprolol. HR 40.\n\nVentricular rate and regularity first. Go.',
         check:function(i){var l=i.toLowerCase();var rt=/40|38|42|slow|brady/.test(l);var rg=/regular/.test(l);return rt&&rg?'y':rt||rg?'p':'n'},
@@ -434,7 +434,7 @@ var CASES=[
         give:'Complete (third-degree) heart block, with a narrow junctional escape at ~40.'},
       {prompt:'She\'s on metoprolol and she fainted. Management - the whole pathway.',
         check:function(i){var l=i.toLowerCase();var h=/hold|stop|discontinu/.test(l)&&/metoprolol|beta|av.?nodal/.test(l);var p2=/pac/.test(l);return h&&p2?'y':h||p2?'p':'n'},
-        y:'Hold the metoprolol, pads on, pacing pathway: transcutaneous if unstable, transvenous bridge, permanent pacemaker conversation.\n\n🎉 Hard case, well mapped.',p:'Two arms - the drug AND the electricity.',
+        y:'Hold the metoprolol, pads on, pacing pathway: transcutaneous if unstable, transvenous bridge, permanent pacemaker conversation.\n\nHard case, well mapped.',p:'Two arms - the drug AND the electricity.',
         n:'First: stop the AV-nodal blocker. Then: this is a pacing indication - transcutaneous pads now, transvenous if needed, and she\'s earned a permanent pacemaker workup. Atropine rarely helps at this level of block.',
         give:'Hold the metoprolol, put pads on, and move down the pacing pathway - transcutaneous → transvenous → permanent pacemaker evaluation.'},
     ],
@@ -454,7 +454,7 @@ var CASES=[
       'V5':{q:[0,.175,.001],r:[.80,.195,.020],rPrime:[.75,.248,.020],s:[-.02,.30,.004],t:[-.20,.38,.04]},
       'V6':{q:[0,.175,.001],r:[.75,.195,.020],rPrime:[.70,.248,.020],s:[-.02,.30,.004],t:[-.18,.38,.04]},
     }),
-    summary:'✅ **Case Complete: Left Bundle Branch Block**\n\n• QRS wide (>120ms)\n• V1-V2: deep, wide QS complexes\n• I, aVL, V5, V6: broad notched R, NO septal Q waves\n• Discordant ST/T (opposite the QRS)\n• Mnemonic: WiLLiaM - W in V1, M in V6 = Left\n• New LBBB is ALWAYS significant - workup required\n\n💡 **Pearl:** LBBB rewrites the whole ECG - ischemia reads differently underneath it (Sgarbossa criteria). And a NEW LBBB with chest pain is treated as a STEMI equivalent in the right clinical context.',
+    summary:'**Case Complete: Left Bundle Branch Block**\n\n• QRS wide (>120ms)\n• V1-V2: deep, wide QS complexes\n• I, aVL, V5, V6: broad notched R, NO septal Q waves\n• Discordant ST/T (opposite the QRS)\n• Mnemonic: WiLLiaM - W in V1, M in V6 = Left\n• New LBBB is ALWAYS significant - workup required\n\nPearl: ** LBBB rewrites the whole ECG - ischemia reads differently underneath it (Sgarbossa criteria). And a NEW LBBB with chest pain is treated as a STEMI equivalent in the right clinical context.',
     steps:[
       {prompt:'63-year-old man, new shortness of breath on exertion, sent in with an "abnormal ECG" and no old tracing to compare.\n\nRate, rhythm, and the first abnormality. Go.',
         check:function(i){var l=i.toLowerCase();var rh=/sinus|regular|nsr/.test(l);var w=/wide|broad/.test(l);return rh&&w?'y':rh||w?'p':'n'},
@@ -478,7 +478,7 @@ var CASES=[
         give:'Left bundle branch block - WiLLiaM.'},
       {prompt:'No prior ECG, new symptoms. How seriously do you take a NEW LBBB - and what does it do to ischemia reading?',
         check:function(i){var l=i.toLowerCase();var s=/serious|significant|always|workup|patholog|never normal|echo|cardiology/.test(l);var g=/sgarbossa|discordan|harder|mask|can.?t read|obscure/.test(l);return s&&g?'y':s||g?'p':'n'},
-        y:'New LBBB is always significant - this man gets a workup. And underneath LBBB, ordinary ST rules break: you need Sgarbossa criteria.\n\n🎉 Exactly right.',p:'Two parts: the significance of NEW LBBB, and what it does to reading ischemia.',
+        y:'New LBBB is always significant - this man gets a workup. And underneath LBBB, ordinary ST rules break: you need Sgarbossa criteria.\n\nExactly right.',p:'Two parts: the significance of NEW LBBB, and what it does to reading ischemia.',
         n:'Unlike isolated RBBB, new LBBB is never dismissed - it demands a structural and ischemic workup. And it distorts ST/T so much that STEMI reading requires special (Sgarbossa) criteria.',
         give:'New LBBB is always significant - echo and ischemic workup. And remember: with LBBB, standard STEMI criteria fail; use Sgarbossa.'},
     ],
@@ -499,7 +499,7 @@ var CASES=[
       'III':{r:[.15,.20,.008],s:[-.75,.23,.012]},
       'aVF':{r:[.18,.20,.009],s:[-.68,.23,.012]},
     }),
-    summary:'✅ **Case Complete: Bifascicular Block (RBBB + LAFB)**\n\n• Wide QRS, rsR\' in V1, wide S in I/V6 → RBBB\n• Left axis deviation (I up, aVF down) → LAFB\n• Two of three fascicles down + syncope\n• Concern: intermittent complete heart block\n• Action: admit to monitoring, EP referral - likely pacemaker workup\n\n💡 **Pearl:** RBBB alone can be benign. RBBB + LAFB + syncope is a different animal - the conduction system is running on its last fascicle.',
+    summary:'**Case Complete: Bifascicular Block (RBBB + LAFB)**\n\n• Wide QRS, rsR\' in V1, wide S in I/V6 → RBBB\n• Left axis deviation (I up, aVF down) → LAFB\n• Two of three fascicles down + syncope\n• Concern: intermittent complete heart block\n• Action: admit to monitoring, EP referral - likely pacemaker workup\n\nPearl: ** RBBB alone can be benign. RBBB + LAFB + syncope is a different animal - the conduction system is running on its last fascicle.',
     steps:[
       {prompt:'74-year-old man. Two syncopal episodes this month, no chest pain, normal vitals.\n\nStart simple: rate, rhythm, QRS width.',
         check:function(i){var l=i.toLowerCase();var rh=/sinus|regular|nsr/.test(l);var w=/wide|broad/.test(l);return rh&&w?'y':rh||w?'p':'n'},
@@ -523,7 +523,7 @@ var CASES=[
         give:'Bifascicular block: RBBB plus left anterior fascicular block.'},
       {prompt:'Now connect it to the story: two of three fascicles down, and he\'s fainting. What are you afraid of, and what do you do?',
         check:function(i){var l=i.toLowerCase();var f=/complete|third|chb|high.?grade|intermittent.{0,20}block/.test(l);var m=/monitor|admit|ep|electrophys|pacemaker|pacing/.test(l);return f&&m?'y':f||m?'p':'n'},
-        y:'Intermittent complete heart block dropping him to the floor - admit on a monitor, EP referral, and he\'s probably leaving with a pacemaker.\n\n🎉 That\'s attending-level synthesis.',p:'Two parts - the feared rhythm AND the disposition.',
+        y:'Intermittent complete heart block dropping him to the floor - admit on a monitor, EP referral, and he\'s probably leaving with a pacemaker.\n\nThat\'s attending-level synthesis.',p:'Two parts - the feared rhythm AND the disposition.',
         n:'One fascicle is the only thing keeping his AV conduction alive. If it flickers: complete heart block = syncope. So: monitored admission, EP consult, pacemaker evaluation.',
         give:'Fear intermittent complete heart block - syncope in bifascicular block is pacemaker territory. Admit to telemetry with EP referral.'},
     ],
@@ -541,7 +541,7 @@ var CASES=[
       'V1':{t:[.30,.37,.016]},'V2':{t:[.75,.37,.018]},'V3':{t:[.80,.37,.018]},
       'V4':{t:[.70,.37,.018]},'V5':{t:[.60,.37,.018]},'V6':{t:[.50,.37,.018]},
     },{p:[.05,.10,.030]}),
-    summary:'✅ **Case Complete: Hyperkalemia (K 7.1)**\n\n• Tall, narrow, "tented" T waves - best in V2-V4\n• Flattened, broad P waves - the atria drown first\n• Next stages: QRS widening → sine wave → arrest\n• Action: CALCIUM FIRST (stabilize membranes), then insulin/D50, salbutamol - and dialysis\n\n💡 **Pearl:** The T waves look like they\'d hurt to sit on. And the ECG can move faster than the lab - treat the tracing, not just the number.',
+    summary:'**Case Complete: Hyperkalemia (K 7.1)**\n\n• Tall, narrow, "tented" T waves - best in V2-V4\n• Flattened, broad P waves - the atria drown first\n• Next stages: QRS widening → sine wave → arrest\n• Action: CALCIUM FIRST (stabilize membranes), then insulin/D50, salbutamol - and dialysis\n\nPearl: ** The T waves look like they\'d hurt to sit on. And the ECG can move faster than the lab - treat the tracing, not just the number.',
     steps:[
       {prompt:'52-year-old dialysis patient who missed two sessions. Weak, nauseated. The iSTAT already says K 7.1 - but I want you to read the ECG like you didn\'t know.\n\nWhat grabs you first?',
         check:function(i){var l=i.toLowerCase();return/t wave/.test(l)&&/tall|peak|tent|narrow|pointy|sharp/.test(l)?'y':/t wave/.test(l)?'p':'n'},
@@ -564,7 +564,7 @@ var CASES=[
         give:'IV calcium (gluconate) first - it stabilizes cardiac membranes within minutes. It buys time; it does not lower K.'},
       {prompt:'Calcium\'s in. Finish the sequence - shift it, then get rid of it.',
         check:function(i){var l=i.toLowerCase();var s=/insulin/.test(l);var d=/dialysis/.test(l);return s&&d?'y':s||d?'p':'n'},
-        y:'Insulin with D50 (± salbutamol) shifts it in; dialysis takes it out. He needs the machine today.\n\n🎉 Textbook management.',p:'Two phases: the temporary SHIFT, and the definitive REMOVAL.',
+        y:'Insulin with D50 (± salbutamol) shifts it in; dialysis takes it out. He needs the machine today.\n\nTextbook management.',p:'Two phases: the temporary SHIFT, and the definitive REMOVAL.',
         n:'Shift: insulin + dextrose, nebulized salbutamol. Remove: this is a dialysis patient - what removes it definitively?',
         give:'Insulin/D50 and salbutamol to shift potassium into cells; urgent dialysis to remove it. Serial ECGs throughout.'},
     ],
@@ -584,7 +584,7 @@ var CASES=[
       'V5':{rPrime:[.18,.52,.030],stD:-.04},
       'V6':{rPrime:[.14,.52,.028]},
     },{t:[.09,.36,.030]}),
-    summary:'✅ **Case Complete: Hypokalemia (K 2.3)**\n\n• Flattened T waves everywhere\n• Prominent U waves after the T (best V2-V4) - the giveaway\n• Mild ST depression; long "QT" is often QU\n• Risk: torsades de pointes, digoxin toxicity potentiation\n• Action: replace K - AND magnesium; cardiac monitoring\n\n💡 **Pearl:** If the "T wave" seems to have a shadow following it, that shadow is a U wave. Potassium won\'t stay in until magnesium is replaced too.',
+    summary:'**Case Complete: Hypokalemia (K 2.3)**\n\n• Flattened T waves everywhere\n• Prominent U waves after the T (best V2-V4) - the giveaway\n• Mild ST depression; long "QT" is often QU\n• Risk: torsades de pointes, digoxin toxicity potentiation\n• Action: replace K - AND magnesium; cardiac monitoring\n\nPearl: ** If the "T wave" seems to have a shadow following it, that shadow is a U wave. Potassium won\'t stay in until magnesium is replaced too.',
     steps:[
       {prompt:'38-year-old woman, five days of vomiting, palpitations, cramps. K is 2.3.\n\nRead it cold: what happened to the T waves?',
         check:function(i){var l=i.toLowerCase();return/flat|small|low|diminish/.test(l)?'y':'n'},
@@ -607,7 +607,7 @@ var CASES=[
         give:'Torsades de pointes - and hypokalemia also potentiates digoxin toxicity. She goes on a monitor.'},
       {prompt:'Replacement plan - and there\'s a second electrolyte you MUST address. Which, and why?',
         check:function(i){var l=i.toLowerCase();var m=/magnesium|mg\b/.test(l);var w=/won.?t (stay|hold|correct)|refractor|cofactor|retain|waste|keep.{0,15}(k|potassium)/.test(l);return m&&w?'y':m?'p':'n'},
-        y:'Magnesium - without it the kidneys keep wasting potassium and the K just won\'t stick. Replace both, monitor, recheck.\n\n🎉 Sharp eye on those U waves.',p:'Right electrolyte. Why does potassium replacement fail without it?',
+        y:'Magnesium - without it the kidneys keep wasting potassium and the K just won\'t stick. Replace both, monitor, recheck.\n\nSharp eye on those U waves.',p:'Right electrolyte. Why does potassium replacement fail without it?',
         n:'There\'s an electrolyte that gates renal potassium handling. Hypo-K is refractory until you fix hypo-what?',
         give:'Replace potassium AND magnesium - hypokalemia is refractory until magnesium is corrected. Monitor and recheck.'},
     ],
@@ -634,7 +634,7 @@ var CASES=[
       'V5':{p:[1.3,.150,.002],q:[0,.17,.001],r:[.52,.230,.052],s:[-.28,.33,.042],t:[-.14,.42,.048]},
       'V6':{p:[1.3,.150,.002],q:[0,.17,.001],r:[.62,.230,.055],s:[-.16,.33,.036],t:[-.16,.42,.048]},
     }),
-    summary:'✅ **Case Complete: Ventricular-Paced Rhythm**\n\n• Sharp pacing spike immediately before every QRS\n• QRS wide with LBBB-like morphology (RV apical lead)\n• Discordant ST/T - expected, not ischemia\n• Interpretation limits: standard ischemia criteria don\'t apply\n• Action: none - device functioning; routine device check\n\n💡 **Pearl:** Before you call a wide QRS a bundle branch block, hunt for spikes. A paced ECG is read on its own rules.',
+    summary:'**Case Complete: Ventricular-Paced Rhythm**\n\n• Sharp pacing spike immediately before every QRS\n• QRS wide with LBBB-like morphology (RV apical lead)\n• Discordant ST/T - expected, not ischemia\n• Interpretation limits: standard ischemia criteria don\'t apply\n• Action: none - device functioning; routine device check\n\nPearl: ** Before you call a wide QRS a bundle branch block, hunt for spikes. A paced ECG is read on its own rules.',
     steps:[
       {prompt:'81-year-old in for routine follow-up. Had a device put in back in 2019 for "a slow heart." Feels fine.\n\nLook at this tracing - what\'s the very first thing you notice, right before each QRS?',
         check:function(i){var l=i.toLowerCase();return/spike|pac/.test(l)?'y':/line|deflection|blip|artifact/.test(l)?'p':'n'},
@@ -653,7 +653,7 @@ var CASES=[
         give:'No - discordant ST/T is expected with ventricular pacing. It is not ischemia.'},
       {prompt:'Full interpretation, and the trap this tracing sets for the unwary.',
         check:function(i){var l=i.toLowerCase();var d=/paced|pacemaker|v.?paced/.test(l);var t2=/can.?t.{0,20}(read|call|interpret)|mask|hide|don.?t apply|sgarbossa|misread|mistake.{0,20}lbbb|call.{0,20}lbbb/.test(l);return d&&t2?'y':d?'p':'n'},
-        y:'Ventricular-paced rhythm - and the trap is calling it LBBB or reading ischemia off standard criteria. Paced ECGs play by their own rules.\n\n🎉 Clean read.',p:'Right rhythm. Now: what mistake do people make reading ischemia - or bundle blocks - on this tracing?',
+        y:'Ventricular-paced rhythm - and the trap is calling it LBBB or reading ischemia off standard criteria. Paced ECGs play by their own rules.\n\nClean read.',p:'Right rhythm. Now: what mistake do people make reading ischemia - or bundle blocks - on this tracing?',
         n:'Name the rhythm, then the pitfall: standard ST criteria are void here (modified Sgarbossa if truly needed), and this is not a "new LBBB."',
         give:'Ventricular-paced rhythm, device functioning. Pitfalls: don\'t call it LBBB, and don\'t apply standard ischemia criteria - discordance is expected.'},
     ],
@@ -665,7 +665,7 @@ var CASES=[
     dxLabel:'AFib with RVR (post-op)',
     clinical:'67F • Post-op day 1 hip replacement • Sudden palpitations + SOB • BP 112/74 • HR ~135',
     params:mkP({},{noP:true,irregular:true,fib:true,noise:.016}),
-    summary:'✅ **Case Complete: Postoperative AFib with RVR**\n\n• Irregularly irregular, no P waves, narrow QRS\n• Rate ~130-140 - use the 6-second method on irregular rhythms\n• Post-op triggers: pain, hypovolemia, electrolytes, inflammation\n• Action: hunt and treat triggers + rate control; anticoagulation decision; sync cardioversion only if unstable\n\n💡 **Pearl:** New post-op AFib is a symptom as much as a rhythm - fix the potassium, the pain, and the volume before reaching reflexively for more drugs.',
+    summary:'**Case Complete: Postoperative AFib with RVR**\n\n• Irregularly irregular, no P waves, narrow QRS\n• Rate ~130-140 - use the 6-second method on irregular rhythms\n• Post-op triggers: pain, hypovolemia, electrolytes, inflammation\n• Action: hunt and treat triggers + rate control; anticoagulation decision; sync cardioversion only if unstable\n\nPearl: ** New post-op AFib is a symptom as much as a rhythm - fix the potassium, the pain, and the volume before reaching reflexively for more drugs.',
     steps:[
       {prompt:'67-year-old woman, day one after a hip replacement. Sudden palpitations and breathlessness. Pressure\'s holding at 112/74.\n\nRhythm first. What kind of irregular is this?',
         check:function(i){var l=i.toLowerCase();return/irregularly irregular|completely irregular|chaotic|no pattern/.test(l)?'y':/irregular/.test(l)?'p':'n'},
@@ -688,7 +688,7 @@ var CASES=[
         give:'Check pain control, volume status, potassium and magnesium, oxygenation (PE is on the list post-hip), and infection - treat the trigger.'},
       {prompt:'She stays stable. Close it out: rhythm management and the decision you must not forget.',
         check:function(i){var l=i.toLowerCase();var rc=/rate control|diltiazem|metoprolol|beta.?block/.test(l);var ac=/anticoag|chads|stroke risk|doac|heparin/.test(l);return rc&&ac?'y':rc||ac?'p':'n'},
-        y:'Rate control while stable - and the anticoagulation/stroke-risk decision, weighed against her fresh surgical site with her surgeon in the loop.\n\n🎉 Complete answer.',p:'Two pieces: the rate, and the clot.',
+        y:'Rate control while stable - and the anticoagulation/stroke-risk decision, weighed against her fresh surgical site with her surgeon in the loop.\n\nComplete answer.',p:'Two pieces: the rate, and the clot.',
         n:'Stable AFib with RVR: rate control (diltiazem/metoprolol). And AFib\'s real menace is stroke - the anticoagulation decision (timed against surgical bleeding risk) must be made explicitly.',
         give:'Rate control with diltiazem or metoprolol; treat triggers; and make the anticoagulation decision explicitly - balancing stroke risk against post-op bleeding, with the surgical team.'},
     ],
@@ -704,7 +704,7 @@ var CASES=[
       {leads:['II','III','aVF'],seg:'p',color:'#2e7d32',note:'Sawtooth flutter (F) waves in the inferior leads - continuous atrial activity around 300/min with no isoelectric baseline.'},
       {leads:['V1'],seg:'qrs',color:'#c62828',note:'Narrow QRS at ~150 (every 2nd flutter wave conducts) - a regular narrow tachycardia at exactly 150 should always make you think flutter with 2:1 block.'},
     ],
-    summary:'✅ **Case Complete: Atrial Flutter with 2:1 block**\n\n• Sawtooth F waves ~300/min, best in II/III/aVF and V1\n• Ventricular rate ~150 (2:1 conduction)\n• Narrow QRS\n• Hard to rate-control; easy to cardiovert/ablate\n\n💡 **Pearl:** A regular narrow tachycardia at *exactly* 150 is flutter until proven otherwise. Vagal maneuvers or adenosine can unmask the F waves.',
+    summary:'**Case Complete: Atrial Flutter with 2:1 block**\n\n• Sawtooth F waves ~300/min, best in II/III/aVF and V1\n• Ventricular rate ~150 (2:1 conduction)\n• Narrow QRS\n• Hard to rate-control; easy to cardiovert/ablate\n\nPearl: ** A regular narrow tachycardia at *exactly* 150 is flutter until proven otherwise. Vagal maneuvers or adenosine can unmask the F waves.',
     steps:[
       {prompt:'59-year-old, palpitations, regular narrow tachycardia around 150. Rate and regularity first.',
         check:function(i){var l=i.toLowerCase();return/150|fast|tach/.test(l)&&/regular/.test(l)?'y':/150|regular/.test(l)?'p':'n'},
@@ -714,7 +714,7 @@ var CASES=[
         y:'Sawtooth flutter waves. There it is.',n:'No flat baseline - a repeating saw-tooth pattern of atrial activity.',give:'Sawtooth F waves at ~300/min - atrial flutter.'},
       {prompt:'Diagnosis with the conduction ratio, and why the rate is 150.',
         check:function(i){var l=i.toLowerCase();return/flutter/.test(l)&&/2.?:?.?1|2 to 1|2:1/.test(l)?'y':/flutter/.test(l)?'p':'n'},
-        y:'Atrial flutter with 2:1 block - 300 atrial ÷ 2 = 150 ventricular. Consider rate control, cardioversion, or ablation.\n\n🎉 Nice.',p:'Flutter, yes - what conduction ratio gives a ventricular rate of 150?',
+        y:'Atrial flutter with 2:1 block - 300 atrial ÷ 2 = 150 ventricular. Consider rate control, cardioversion, or ablation.\n\nNice.',p:'Flutter, yes - what conduction ratio gives a ventricular rate of 150?',
         n:'Atrial 300, ventricular 150 - so every ___ flutter wave conducts.',give:'Atrial flutter with 2:1 AV conduction (300→150).'},
     ],
   },
@@ -726,7 +726,7 @@ var CASES=[
     explain:[
       {leads:['II'],seg:'pr',color:'#558b2f',note:'Every P wave conducts to a QRS, but the PR interval is uniformly long (> 200 ms / one large box). No dropped beats - that is first-degree AV block.'},
     ],
-    summary:'✅ **Case Complete: First-degree AV block**\n\n• PR interval > 200 ms (fixed and long)\n• Every P conducts 1:1 - no dropped beats\n• Usually benign; check AV-nodal drugs, ischemia, electrolytes\n\n💡 **Pearl:** First-degree block is a *conduction delay*, not a true block - nothing is dropped.',
+    summary:'**Case Complete: First-degree AV block**\n\n• PR interval > 200 ms (fixed and long)\n• Every P conducts 1:1 - no dropped beats\n• Usually benign; check AV-nodal drugs, ischemia, electrolytes\n\nPearl: ** First-degree block is a *conduction delay*, not a true block - nothing is dropped.',
     steps:[
       {prompt:'70-year-old, asymptomatic, HR 66. Is every P followed by a QRS?',
         check:function(i){return/yes|every|1:1|conduct/.test(i.toLowerCase())?'y':'n'},
@@ -736,7 +736,7 @@ var CASES=[
         y:'Prolonged - more than one large box.',n:'From P onset to QRS onset - more than 200 ms (one large box)?',give:'PR is prolonged, > 200 ms.'},
       {prompt:'Diagnosis.',
         check:function(i){return/first.?degree|1st.?degree/.test(i.toLowerCase())?'y':/av block|prolonged pr/.test(i.toLowerCase())?'p':'n'},
-        y:'First-degree AV block. Usually benign - review meds and electrolytes.\n\n🎉 Done.',p:'Which degree of block conducts every beat with a long PR?',
+        y:'First-degree AV block. Usually benign - review meds and electrolytes.\n\nDone.',p:'Which degree of block conducts every beat with a long PR?',
         n:'Long PR, nothing dropped = ___-degree AV block.',give:'First-degree AV block.'},
     ],
   },
@@ -748,7 +748,7 @@ var CASES=[
     explain:[
       {leads:['II'],seg:'p',color:'#2e7d32',note:'The P waves march out regularly, but intermittently a P is NOT followed by a QRS - a dropped beat with a CONSTANT PR on the conducted beats. That is Mobitz II.'},
     ],
-    summary:'✅ **Case Complete: Mobitz II (second-degree AV block)**\n\n• Constant PR on conducted beats, then a sudden dropped QRS\n• No progressive PR lengthening (that would be Mobitz I / Wenckebach)\n• Infranodal - high risk of progression to complete block → pacemaker\n\n💡 **Pearl:** Mobitz II is the dangerous second-degree block. Post-anterior-MI with presyncope, this is a pacing conversation.',
+    summary:'**Case Complete: Mobitz II (second-degree AV block)**\n\n• Constant PR on conducted beats, then a sudden dropped QRS\n• No progressive PR lengthening (that would be Mobitz I / Wenckebach)\n• Infranodal - high risk of progression to complete block → pacemaker\n\nPearl: ** Mobitz II is the dangerous second-degree block. Post-anterior-MI with presyncope, this is a pacing conversation.',
     steps:[
       {prompt:'68-year-old, presyncope, prior anterior MI. The rhythm is regular then a beat is missing. Are the P waves regular?',
         check:function(i){return/yes|regular|march/.test(i.toLowerCase())?'y':'n'},
@@ -759,7 +759,7 @@ var CASES=[
         n:'Compare PR on the beats before the drop - do they lengthen, or stay the same?',give:'PR is constant, then a QRS suddenly drops.'},
       {prompt:'Diagnosis and the management concern.',
         check:function(i){var l=i.toLowerCase();return/mobitz.?(ii|2)/.test(l)&&/pac|ppm|pacemaker/.test(l)?'y':/mobitz.?(ii|2)|second.?degree/.test(l)?'p':'n'},
-        y:'Mobitz II - infranodal, unpredictable, high risk of complete block. This patient needs pacing.\n\n🎉 Sharp.',p:'Name the block, then say what it needs.',
+        y:'Mobitz II - infranodal, unpredictable, high risk of complete block. This patient needs pacing.\n\nSharp.',p:'Name the block, then say what it needs.',
         n:'Constant PR + dropped beats + post-anterior-MI = Mobitz II → pacemaker.',give:'Mobitz II second-degree AV block - trend toward a pacemaker.'},
     ],
   },
@@ -776,7 +776,7 @@ var CASES=[
       {leads:['V1','V2'],seg:'qrs',color:'#c62828',note:'Deep S waves in V1-V2.'},
       {leads:['V5','V6'],seg:'qrs',color:'#c62828',note:'Tall R waves in V5-V6. S(V1) + R(V5/V6) > 35 mm meets Sokolow-Lyon voltage criteria for LVH.'},
     ],
-    summary:'✅ **Case Complete: Left Ventricular Hypertrophy**\n\n• Deep S in V1-V2 + tall R in V5-V6 (Sokolow-Lyon > 35 mm)\n• Often with a lateral "strain" ST/T pattern\n• Common with long-standing hypertension / aortic stenosis\n\n💡 **Pearl:** Big left-sided voltages. LVH with strain can also make ST/T changes harder to read.',
+    summary:'**Case Complete: Left Ventricular Hypertrophy**\n\n• Deep S in V1-V2 + tall R in V5-V6 (Sokolow-Lyon > 35 mm)\n• Often with a lateral "strain" ST/T pattern\n• Common with long-standing hypertension / aortic stenosis\n\nPearl: ** Big left-sided voltages. LVH with strain can also make ST/T changes harder to read.',
     steps:[
       {prompt:'62-year-old hypertensive, asymptomatic. Look at the precordial voltages. What stands out?',
         check:function(i){return/tall|deep|big|large|high volt|voltage/.test(i.toLowerCase())?'y':'n'},
@@ -787,7 +787,7 @@ var CASES=[
         n:'Sokolow-Lyon: S(V1) + R(V5 or V6) > 35 mm.',give:'Deep S in V1-V2 plus tall R in V5-V6 (Sokolow-Lyon).'},
       {prompt:'Diagnosis.',
         check:function(i){return/lvh|left ventric|left.*hypertrophy/i.test(i.toLowerCase())?'y':/hypertrophy/.test(i.toLowerCase())?'p':'n'},
-        y:'Left ventricular hypertrophy - fits the hypertension history.\n\n🎉 Good.',p:'Which chamber is hypertrophied?',n:'Big LEFT-sided voltages = ___ ventricular hypertrophy.',give:'Left ventricular hypertrophy.'},
+        y:'Left ventricular hypertrophy - fits the hypertension history.\n\nGood.',p:'Which chamber is hypertrophied?',n:'Big LEFT-sided voltages = ___ ventricular hypertrophy.',give:'Left ventricular hypertrophy.'},
     ],
   },
   {
@@ -804,7 +804,7 @@ var CASES=[
       {leads:['V1'],seg:'qrs',color:'#c62828',note:'Dominant R wave in V1 (R > S) - the right ventricle now generates rightward/anterior forces it normally does not.'},
       {leads:['I'],seg:'qrs',color:'#1565c0',note:'Right axis deviation (negative lead I) with a deep S in V6 supports RVH. Fits the pulmonary hypertension.'},
     ],
-    summary:'✅ **Case Complete: Right Ventricular Hypertrophy**\n\n• Dominant R in V1 (R > S), deep S in V6\n• Right axis deviation\n• Often a right "strain" pattern (TWI V1-V3)\n• Causes: pulmonary HTN, chronic lung disease, congenital\n\n💡 **Pearl:** A tall R in V1 is abnormal - think RVH, posterior MI, RBBB, or WPW.',
+    summary:'**Case Complete: Right Ventricular Hypertrophy**\n\n• Dominant R in V1 (R > S), deep S in V6\n• Right axis deviation\n• Often a right "strain" pattern (TWI V1-V3)\n• Causes: pulmonary HTN, chronic lung disease, congenital\n\nPearl: ** A tall R in V1 is abnormal - think RVH, posterior MI, RBBB, or WPW.',
     steps:[
       {prompt:'48-year-old with pulmonary hypertension. Look at V1 - what is unusual about the QRS?',
         check:function(i){var l=i.toLowerCase();return/tall r|dominant r|big r|r.?>.?s|r wave/.test(l)&&/v1/.test(l)?'y':/v1|tall|dominant/.test(l)?'p':'n'},
@@ -814,7 +814,7 @@ var CASES=[
         y:'Right axis deviation - I negative, aVF positive.',n:'Lead I net negative + aVF positive = which axis?',give:'Right axis deviation.'},
       {prompt:'Diagnosis.',
         check:function(i){return/rvh|right ventric|right.*hypertrophy/i.test(i.toLowerCase())?'y':/hypertrophy/.test(i.toLowerCase())?'p':'n'},
-        y:'Right ventricular hypertrophy - consistent with her pulmonary hypertension.\n\n🎉 Well read.',p:'Which chamber?',n:'Tall R in V1 + RAD + pulmonary HTN = ___ ventricular hypertrophy.',give:'Right ventricular hypertrophy.'},
+        y:'Right ventricular hypertrophy - consistent with her pulmonary hypertension.\n\nWell read.',p:'Which chamber?',n:'Tall R in V1 + RAD + pulmonary HTN = ___ ventricular hypertrophy.',give:'Right ventricular hypertrophy.'},
     ],
   },
   {
@@ -825,7 +825,7 @@ var CASES=[
     explain:[
       {leads:['V3','V4'],seg:'t',color:'#6a1b9a',note:'The T wave sits far from the QRS - the QT (and rate-corrected QTc) is prolonged. Here from QT-prolonging drugs plus a low potassium.'},
     ],
-    summary:'✅ **Case Complete: Prolonged QT**\n\n• QT/QTc prolonged (normal QTc < 0.44 s men, < 0.46 s women)\n• Drug causes (SSRIs, antiemetics, antipsychotics, antiarrhythmics, antibiotics) + low K/Mg/Ca\n• Danger: torsades de pointes\n\n💡 **Pearl:** Stack QT-prolonging drugs on a low potassium and you build a torsades substrate. Fix the electrolytes and stop the offenders.',
+    summary:'**Case Complete: Prolonged QT**\n\n• QT/QTc prolonged (normal QTc < 0.44 s men, < 0.46 s women)\n• Drug causes (SSRIs, antiemetics, antipsychotics, antiarrhythmics, antibiotics) + low K/Mg/Ca\n• Danger: torsades de pointes\n\nPearl: ** Stack QT-prolonging drugs on a low potassium and you build a torsades substrate. Fix the electrolytes and stop the offenders.',
     steps:[
       {prompt:'34-year-old, syncope, on citalopram and ondansetron, K 3.2. Look at the T waves - near the QRS, or far away?',
         check:function(i){return/far|late|long|prolong|stretch|wide/.test(i.toLowerCase())?'y':'n'},
@@ -836,7 +836,7 @@ var CASES=[
         n:'QT-prolonging drugs (citalopram, ondansetron) + low K = torsades risk.',give:'Torsades de pointes, from QT-prolonging drugs plus hypokalemia.'},
       {prompt:'Diagnosis / finding.',
         check:function(i){return/long qt|prolonged qt|qtc/i.test(i.toLowerCase())?'y':'n'},
-        y:'Prolonged QT. Stop the offending drugs, replace K and Mg, monitor.\n\n🎉 Good catch.',n:'Name the interval abnormality.',give:'Prolonged QT (QTc).'},
+        y:'Prolonged QT. Stop the offending drugs, replace K and Mg, monitor.\n\nGood catch.',n:'Name the interval abnormality.',give:'Prolonged QT (QTc).'},
     ],
   },
   {
@@ -852,7 +852,7 @@ var CASES=[
       {leads:['I','II','V3','V4','V5','V6'],seg:'st',color:'#e65100',note:'ST elevation that is DIFFUSE - across multiple territories at once (limb + precordial) rather than one artery\'s leads.'},
       {leads:['aVR'],seg:'st',color:'#1565c0',note:'No reciprocal depression (except the usual aVR). Diffuse concave elevation with PR depression and no reciprocal change points to pericarditis, not a STEMI.'},
     ],
-    summary:'✅ **Case Complete: Pericarditis**\n\n• Diffuse, concave ST elevation across many territories\n• NO reciprocal ST depression (aside from aVR)\n• PR depression is characteristic\n• Pleuritic, positional pain; often post-viral\n\n💡 **Pearl:** STEMI is territorial *with* reciprocal change; pericarditis is diffuse *without* it.',
+    summary:'**Case Complete: Pericarditis**\n\n• Diffuse, concave ST elevation across many territories\n• NO reciprocal ST depression (aside from aVR)\n• PR depression is characteristic\n• Pleuritic, positional pain; often post-viral\n\nPearl: ** STEMI is territorial *with* reciprocal change; pericarditis is diffuse *without* it.',
     steps:[
       {prompt:'28-year-old, sharp pleuritic pain better leaning forward, recent viral illness. Survey the ST segments - which leads are elevated?',
         check:function(i){var l=i.toLowerCase();return/diffuse|widespread|many|multiple|most|everywhere|global/.test(l)?'y':/elevat/.test(l)?'p':'n'},
@@ -864,7 +864,7 @@ var CASES=[
         n:'STEMI has reciprocal depression; this does not. Check for it.',give:'No reciprocal depression (aside from aVR).'},
       {prompt:'Diagnosis.',
         check:function(i){return/pericarditis/i.test(i.toLowerCase())?'y':'n'},
-        y:'Pericarditis - diffuse concave elevation, PR depression, no reciprocal change, and a textbook history.\n\n🎉 Nailed it.',n:'Diffuse STE + PR depression + no reciprocal change + pleuritic positional pain = ?',give:'Acute pericarditis.'},
+        y:'Pericarditis - diffuse concave elevation, PR depression, no reciprocal change, and a textbook history.\n\nNailed it.',n:'Diffuse STE + PR depression + no reciprocal change + pleuritic positional pain = ?',give:'Acute pericarditis.'},
     ],
   },
   {
@@ -881,7 +881,7 @@ var CASES=[
       {leads:['I','aVL'],seg:'st',color:'#e65100',note:'Elevation in the high-lateral leads I and aVL too - an anterolateral STEMI, typically a proximal LAD (± diagonal).'},
       {leads:['III','aVF'],seg:'st',color:'#1565c0',note:'Reciprocal inferior depression confirms it.'},
     ],
-    summary:'✅ **Case Complete: Anterolateral STEMI**\n\n• ST elevation V3-V6 plus I and aVL\n• Reciprocal inferior depression (III, aVF)\n• Culprit: proximal LAD (± diagonal) - large territory\n• Action: cath lab NOW\n\n💡 **Pearl:** When anterior elevation extends into I/aVL and V5-V6, call it anterolateral - it is a big infarct.',
+    summary:'**Case Complete: Anterolateral STEMI**\n\n• ST elevation V3-V6 plus I and aVL\n• Reciprocal inferior depression (III, aVF)\n• Culprit: proximal LAD (± diagonal) - large territory\n• Action: cath lab NOW\n\nPearl: ** When anterior elevation extends into I/aVL and V5-V6, call it anterolateral - it is a big infarct.',
     steps:[
       {prompt:'66-year-old, crushing chest pain, diaphoretic. ST survey - which leads are elevated?',
         check:function(i){var l=i.toLowerCase();return/elevat/.test(l)&&/(v3|v4|v5|v6|i\b|avl|anterolateral|anterior|lateral)/.test(l)?'y':/elevat/.test(l)?'p':'n'},
@@ -893,7 +893,7 @@ var CASES=[
         n:'V3-V4 anterior + V5-V6/I/aVL lateral = ___lateral.',give:'Anterolateral territory.'},
       {prompt:'Diagnosis, likely artery, and disposition.',
         check:function(i){var l=i.toLowerCase();return(/anterolateral|anterior.*lateral/.test(l))&&/(lad|cath|pci)/.test(l)?'y':/anterolateral|stemi|lad|cath/.test(l)?'p':'n'},
-        y:'Anterolateral STEMI, proximal LAD, cath lab now. Large territory at risk.\n\n🎉 Excellent.',p:'Diagnosis + artery + where they go.',
+        y:'Anterolateral STEMI, proximal LAD, cath lab now. Large territory at risk.\n\nExcellent.',p:'Diagnosis + artery + where they go.',
         n:'Anterolateral STEMI, usually proximal LAD - activate the cath lab.',give:'Anterolateral STEMI - proximal LAD - cath lab immediately.'},
     ],
   },
@@ -1057,125 +1057,124 @@ function renderMd(text){
 // ================================================================
 var ST={
   wrap:{
-    fontFamily:"'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
-    maxWidth:1500,margin:'0 auto',borderRadius:16,overflow:'visible',
-    boxShadow:'0 8px 48px rgba(0,0,0,0.12)',background:'#fff',position:'relative',
+    fontFamily:'var(--sans)',
+    maxWidth:1500,margin:'0 auto',borderRadius:6,overflow:'visible',
+    border:'1px solid var(--line)',background:'var(--surface)',position:'relative',
   },
   header:{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'14px 24px',
-    background:'linear-gradient(135deg,#0d1117,#161b22,#1c2333)',color:'#fff',flexWrap:'wrap',gap:12},
+    background:'var(--surface-2)',color:'var(--ink)',borderBottom:'1px solid var(--line)',flexWrap:'wrap',gap:12},
   hLeft:{display:'flex',alignItems:'center',gap:12},
-  hIcon:{fontSize:22,width:38,height:38,borderRadius:10,background:'rgba(255,255,255,0.1)',display:'flex',alignItems:'center',justifyContent:'center'},
-  hTitle:{fontSize:17,fontWeight:700,letterSpacing:'-0.3px'},
-  hSub:{fontSize:11,color:'#8b949e',marginTop:1},
+  hIcon:{width:34,height:34,borderRadius:8,background:'var(--green-soft)',color:'var(--green)',display:'flex',alignItems:'center',justifyContent:'center'},
+  hTitle:{fontFamily:'var(--serif)',fontSize:19,fontWeight:500,letterSpacing:'-0.01em',color:'var(--ink)'},
+  hSub:{fontSize:11.5,color:'var(--ink-soft)',marginTop:1},
   hRight:{textAlign:'right'},
-  badge:{display:'inline-block',fontSize:10,background:'rgba(46,204,113,0.15)',color:'#2ecc71',padding:'3px 10px',borderRadius:20,fontWeight:700,letterSpacing:'0.5px',marginBottom:3},
-  hInfo:{fontSize:12,color:'#8b949e'},
+  badge:{display:'inline-block',fontSize:10,background:'var(--green-soft)',color:'var(--green-deep)',padding:'3px 10px',borderRadius:20,fontWeight:700,letterSpacing:'0.5px',marginBottom:3},
+  hInfo:{fontSize:12,color:'var(--ink-soft)'},
 
-  modeToggle:{display:'flex',background:'rgba(255,255,255,0.08)',borderRadius:10,padding:3,gap:2},
-  modeBtn:{padding:'8px 20px',border:'none',borderRadius:8,background:'transparent',color:'#8b949e',cursor:'pointer',fontSize:13,fontWeight:600,transition:'all 0.2s'},
-  modeBtnActive:{background:'#1976d2',color:'#fff',boxShadow:'0 2px 8px rgba(25,118,210,0.4)'},
-  modeBtnActiveR:{background:'#c62828',color:'#fff',boxShadow:'0 2px 8px rgba(198,40,40,0.4)'},
+  modeToggle:{display:'flex',background:'var(--paper-2)',borderRadius:8,padding:3,gap:2,border:'1px solid var(--line)'},
+  modeBtn:{padding:'8px 18px',border:'none',borderRadius:6,background:'transparent',color:'var(--ink-soft)',cursor:'pointer',fontSize:13,fontWeight:600,transition:'all 0.2s'},
+  modeBtnActive:{background:'var(--green)',color:'#fff'},
+  modeBtnActiveR:{background:'var(--green)',color:'#fff'},
 
   toolbar:{display:'flex',alignItems:'center',gap:8,padding:'10px 20px',
-    background:'linear-gradient(180deg,#f6f8fa,#f0f2f5)',borderBottom:'1px solid #e1e4e8',flexWrap:'wrap'},
+    background:'var(--surface)',borderBottom:'1px solid var(--line)',flexWrap:'wrap'},
   tGroup:{display:'flex',alignItems:'center',gap:4},
-  tLabel:{fontSize:12,fontWeight:600,color:'#57606a',marginRight:2},
-  tVal:{fontSize:12,fontWeight:700,color:'#24292f',minWidth:38,textAlign:'center',fontFamily:'monospace'},
-  tBtn:{padding:'6px 11px',border:'1px solid #d0d7de',borderRadius:6,background:'#fff',cursor:'pointer',fontSize:13,color:'#24292f',fontWeight:500,lineHeight:1},
+  tLabel:{fontSize:12,fontWeight:600,color:'var(--ink-soft)',marginRight:2},
+  tVal:{fontSize:12,fontWeight:700,color:'var(--ink)',minWidth:38,textAlign:'center',fontFamily:'monospace'},
+  tBtn:{padding:'6px 11px',border:'1px solid var(--line)',borderRadius:6,background:'var(--surface)',cursor:'pointer',fontSize:13,color:'var(--ink)',fontWeight:500,lineHeight:1},
   tWide:{padding:'6px 14px'},
-  tActive:{background:'#0969da',color:'#fff',borderColor:'#0969da',boxShadow:'0 1px 4px rgba(9,105,218,0.3)'},
-  tDiv:{width:1,height:26,background:'#d8dee4',margin:'0 4px'},
-  measBox:{display:'flex',gap:12,padding:'5px 12px',background:'#dbeafe',borderRadius:8,border:'1px solid #bfdbfe'},
-  measItem:{fontSize:12,color:'#1e40af',whiteSpace:'nowrap'},
+  tActive:{background:'var(--green)',color:'#fff',borderColor:'var(--green)'},
+  tDiv:{width:1,height:26,background:'var(--line)',margin:'0 4px'},
+  measBox:{display:'flex',gap:12,padding:'5px 12px',background:'var(--green-soft)',borderRadius:8,border:'1px solid var(--green-mid)'},
+  measItem:{fontSize:12,color:'var(--green-deep)',whiteSpace:'nowrap'},
 
-  mainArea:{display:'flex',flexWrap:'wrap',minHeight:620,overflow:'hidden',borderBottom:'1px solid #e5e7eb'},
+  mainArea:{display:'flex',flexWrap:'wrap',minHeight:620,overflow:'hidden',borderBottom:'1px solid var(--line)'},
 
-  tooltip:{position:'fixed',background:'#fff',borderRadius:12,padding:'0 14px 12px',
-    boxShadow:'0 8px 32px rgba(0,0,0,0.15)',zIndex:1000,pointerEvents:'none',maxWidth:280,overflow:'hidden'},
+  tooltip:{position:'fixed',background:'var(--surface)',borderRadius:10,padding:'0 14px 12px',border:'1px solid var(--line)',
+    boxShadow:'0 8px 28px rgba(60,50,30,0.14)',zIndex:1000,pointerEvents:'none',maxWidth:280,overflow:'hidden'},
   ttBar:{height:3,margin:'0 -14px 10px'},
   ttTitle:{fontWeight:700,fontSize:15,marginBottom:4},
-  ttDesc:{fontSize:12.5,color:'#555',lineHeight:1.5},
-  ttLead:{fontSize:11,color:'#bbb',marginTop:6,fontFamily:'monospace'},
+  ttDesc:{fontSize:12.5,color:'var(--ink-soft)',lineHeight:1.5},
+  ttLead:{fontSize:11,color:'var(--ink-faint)',marginTop:6,fontFamily:'monospace'},
 
-  statusBar:{padding:'8px 16px',background:'#fafbfc',borderTop:'1px solid #eef0f2',fontSize:12,minHeight:18},
+  statusBar:{padding:'8px 16px',background:'var(--surface-2)',borderTop:'1px solid var(--line)',fontSize:12,minHeight:18},
 
-  teachBottom:{display:'flex',gap:16,padding:'16px 20px',background:'linear-gradient(180deg,#f9fafb,#f3f4f6)',borderTop:'1px solid #e5e7eb'},
-  teachIcon:{fontSize:32,flexShrink:0},
-  teachTitle:{fontSize:15,fontWeight:700,color:'#374151',marginBottom:4},
-  teachDesc:{fontSize:13,color:'#6b7280',lineHeight:1.6},
-  teachHint:{fontSize:12,color:'#9ca3af',marginTop:8},
+  teachBottom:{display:'flex',gap:16,padding:'16px 20px',background:'var(--surface-2)',borderTop:'1px solid var(--line)'},
+  teachIcon:{flexShrink:0,color:'var(--green)'},
+  teachTitle:{fontFamily:'var(--serif)',fontSize:16,fontWeight:500,color:'var(--ink)',marginBottom:4},
+  teachDesc:{fontSize:13,color:'var(--ink-soft)',lineHeight:1.6},
+  teachHint:{fontSize:12,color:'var(--ink-faint)',marginTop:8},
 
-  reader:{flex:'1 1 360px',maxWidth:'100%',borderLeft:'2px solid #e5e7eb',display:'flex',flexDirection:'column',background:'#fafafa',minHeight:520,maxHeight:640,overflow:'hidden'},
-  rHead:{padding:'14px 18px',background:'linear-gradient(135deg,#b71c1c,#c62828,#d32f2f)',color:'#fff',display:'flex',justifyContent:'space-between',alignItems:'center',flexShrink:0},
-  rHeadTitle:{fontSize:16,fontWeight:700},
-  rHeadSub:{fontSize:11,opacity:0.85,marginTop:1},
-  rProgress:{fontSize:11,background:'rgba(255,255,255,0.2)',padding:'4px 10px',borderRadius:12,fontWeight:600},
+  reader:{flex:'1 1 360px',maxWidth:'100%',borderLeft:'1px solid var(--line)',display:'flex',flexDirection:'column',background:'var(--surface-2)',minHeight:520,maxHeight:640,overflow:'hidden'},
+  rHead:{padding:'14px 18px',background:'var(--green)',color:'#fff',display:'flex',justifyContent:'space-between',alignItems:'center',flexShrink:0},
+  rHeadTitle:{fontFamily:'var(--serif)',fontSize:17,fontWeight:500},
+  rHeadSub:{fontSize:11,opacity:0.9,marginTop:1},
+  rProgress:{fontSize:11,background:'rgba(255,255,255,0.22)',padding:'4px 10px',borderRadius:12,fontWeight:600},
 
-  caseTabs:{display:'flex',flexWrap:'wrap',gap:4,padding:'10px 14px',background:'#f0f0f0',borderBottom:'1px solid #e0e0e0',flexShrink:0,maxHeight:120,overflowY:'auto'},
-  caseTab:{flex:'1 0 22%',padding:'7px 0',border:'1px solid #d0d0d0',borderRadius:8,background:'#fff',cursor:'pointer',fontSize:11,fontWeight:600,color:'#666',textAlign:'center',whiteSpace:'nowrap'},
-  caseTabActive:{background:'#c62828',color:'#fff',borderColor:'#c62828',boxShadow:'0 2px 6px rgba(198,40,40,0.25)'},
+  caseTabs:{display:'flex',flexWrap:'wrap',gap:4,padding:'10px 14px',background:'var(--paper-2)',borderBottom:'1px solid var(--line)',flexShrink:0,maxHeight:120,overflowY:'auto'},
+  caseTab:{flex:'1 0 22%',padding:'7px 0',border:'1px solid var(--line)',borderRadius:6,background:'var(--surface)',cursor:'pointer',fontSize:11,fontWeight:600,color:'var(--ink-soft)',textAlign:'center',whiteSpace:'nowrap'},
+  caseTabActive:{background:'var(--green)',color:'#fff',borderColor:'var(--green)'},
 
-  clinical:{padding:'12px 16px',background:'#fff3e0',borderBottom:'1px solid #ffe0b2',margin:0,flexShrink:0},
-  clinLabel:{fontSize:10,fontWeight:700,color:'#e65100',textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:4},
-  clinText:{fontSize:12.5,color:'#bf360c',lineHeight:1.5,fontWeight:500},
+  clinical:{padding:'12px 16px',background:'var(--green-soft)',borderBottom:'1px solid var(--green-mid)',margin:0,flexShrink:0},
+  clinLabel:{fontSize:10,fontWeight:700,color:'var(--green-deep)',textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:4},
+  clinText:{fontSize:12.5,color:'var(--green-deep)',lineHeight:1.5,fontWeight:500},
 
   rMsgs:{flex:1,overflowY:'auto',padding:'14px',display:'flex',flexDirection:'column',gap:10,minHeight:0},
-  rMsg:{borderRadius:12,padding:'10px 14px',maxWidth:'95%',lineHeight:1.5,fontSize:13},
-  rMsgR:{background:'#fff',alignSelf:'flex-start',border:'1px solid #eee',boxShadow:'0 1px 3px rgba(0,0,0,0.04)',borderBottomLeftRadius:4},
-  rMsgU:{background:'#e3f2fd',alignSelf:'flex-end',borderBottomRightRadius:4},
-  rMsgLabel:{fontSize:9,fontWeight:700,color:'#c62828',textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:4},
-  rMsgText:{color:'#333',lineHeight:1.6},
+  rMsg:{borderRadius:10,padding:'10px 14px',maxWidth:'95%',lineHeight:1.5,fontSize:13},
+  rMsgR:{background:'var(--surface)',alignSelf:'flex-start',border:'1px solid var(--line)',borderBottomLeftRadius:4},
+  rMsgU:{background:'var(--green-soft)',alignSelf:'flex-end',borderBottomRightRadius:4},
+  rMsgLabel:{fontSize:9,fontWeight:700,color:'var(--green)',textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:4},
+  rMsgText:{color:'var(--ink)',lineHeight:1.6},
 
-  rInputWrap:{borderTop:'1px solid #e0e0e0',background:'#fff',padding:'12px 14px',flexShrink:0},
+  rInputWrap:{borderTop:'1px solid var(--line)',background:'var(--surface)',padding:'12px 14px',flexShrink:0},
   rInputRow:{display:'flex',gap:8},
-  rInput:{flex:1,padding:'10px 14px',border:'1px solid #d0d7de',borderRadius:10,fontSize:13,outline:'none'},
-  rSend:{padding:'10px 18px',background:'#c62828',color:'#fff',border:'none',borderRadius:10,fontWeight:700,cursor:'pointer',fontSize:16},
+  rInput:{flex:1,padding:'10px 14px',border:'1px solid var(--line)',borderRadius:8,fontSize:13,outline:'none',background:'var(--surface)',color:'var(--ink)'},
+  rSend:{padding:'10px 18px',background:'var(--green)',color:'#fff',border:'none',borderRadius:8,fontWeight:700,cursor:'pointer',fontSize:16},
 
   atlasWrap:{position:'fixed',bottom:28,left:28,zIndex:9999},
   heartBtn:{
-    width:60,height:60,borderRadius:'50%',border:'none',cursor:'pointer',fontSize:28,
-    background:'linear-gradient(135deg,#e53935,#c62828)',
-    boxShadow:'0 4px 20px rgba(220,40,40,0.35)',
+    width:54,height:54,borderRadius:'50%',border:'1px solid var(--green-deep)',cursor:'pointer',
+    background:'var(--green)',color:'#fff',
+    boxShadow:'0 4px 18px rgba(67,82,57,0.32)',
     display:'flex',alignItems:'center',justifyContent:'center',
-    animation:'ekgPulse 2s ease-in-out infinite',transition:'all 0.2s',
+    transition:'all 0.2s',
   },
   heartBtnActive:{
-    animation:'none',background:'linear-gradient(135deg,#1565c0,#1976d2)',
-    boxShadow:'0 4px 20px rgba(25,118,210,0.4)',transform:'scale(1.05)',
+    background:'var(--green-deep)',transform:'scale(1.05)',
   },
 
   atlasBubble:{
-    position:'absolute',bottom:72,left:-10,width:260,
-    background:'#fff',borderRadius:16,padding:'16px 18px',
-    boxShadow:'0 8px 32px rgba(0,0,0,0.15)',animation:'fadeSlideIn 0.4s ease-out',
+    position:'absolute',bottom:66,left:-10,width:260,
+    background:'var(--surface)',borderRadius:12,padding:'16px 18px',border:'1px solid var(--line)',
+    boxShadow:'0 8px 28px rgba(60,50,30,0.16)',animation:'fadeSlideIn 0.4s ease-out',
   },
-  bubbleX:{position:'absolute',top:8,right:10,background:'none',border:'none',cursor:'pointer',fontSize:14,color:'#aaa'},
-  bubbleTitle:{fontSize:15,color:'#333',marginBottom:4},
-  bubbleText:{fontSize:13,color:'#666',lineHeight:1.5},
+  bubbleX:{position:'absolute',top:8,right:10,background:'none',border:'none',cursor:'pointer',fontSize:16,color:'var(--ink-faint)'},
+  bubbleTitle:{fontSize:14.5,color:'var(--ink)',marginBottom:4,fontWeight:600},
+  bubbleText:{fontSize:13,color:'var(--ink-soft)',lineHeight:1.5},
   bubbleArrow:{
-    position:'absolute',bottom:-8,left:30,width:0,height:0,
-    borderLeft:'8px solid transparent',borderRight:'8px solid transparent',borderTop:'8px solid #fff',
+    position:'absolute',bottom:-8,left:26,width:0,height:0,
+    borderLeft:'8px solid transparent',borderRight:'8px solid transparent',borderTop:'8px solid var(--surface)',
   },
 
   atlasPopup:{
-    position:'fixed',bottom:100,left:28,width:380,height:480,
-    background:'#fff',borderRadius:20,overflow:'hidden',
-    boxShadow:'0 12px 48px rgba(0,0,0,0.18)',
+    position:'fixed',bottom:94,left:28,width:380,height:480,
+    background:'var(--surface)',borderRadius:14,overflow:'hidden',border:'1px solid var(--line)',
+    boxShadow:'0 12px 40px rgba(60,50,30,0.2)',
     display:'flex',flexDirection:'column',zIndex:9998,animation:'fadeSlideIn 0.3s ease-out',
   },
-  apHead:{padding:'14px 18px',background:'linear-gradient(135deg,#1565c0,#1976d2)',color:'#fff',display:'flex',justifyContent:'space-between',alignItems:'center'},
-  apTitle:{fontSize:15,fontWeight:700},
-  apSub:{fontSize:11,opacity:0.85,marginTop:1},
-  apX:{background:'rgba(255,255,255,0.2)',border:'none',color:'#fff',width:28,height:28,borderRadius:'50%',cursor:'pointer',fontSize:14,display:'flex',alignItems:'center',justifyContent:'center'},
-  apMsgs:{flex:1,overflowY:'auto',padding:'14px',display:'flex',flexDirection:'column',gap:10,background:'#f9fafb'},
-  apMsg:{borderRadius:12,padding:'10px 14px',maxWidth:'92%',lineHeight:1.5,fontSize:12.5},
-  apMsgU:{background:'#e3f2fd',alignSelf:'flex-end',borderBottomRightRadius:4},
-  apMsgAI:{background:'#fff',alignSelf:'flex-start',border:'1px solid #eee',boxShadow:'0 1px 3px rgba(0,0,0,0.04)',borderBottomLeftRadius:4},
+  apHead:{padding:'14px 18px',background:'var(--green)',color:'#fff',display:'flex',justifyContent:'space-between',alignItems:'center'},
+  apTitle:{fontFamily:'var(--serif)',fontSize:15,fontWeight:500},
+  apSub:{fontSize:11,opacity:0.9,marginTop:1},
+  apX:{background:'rgba(255,255,255,0.22)',border:'none',color:'#fff',width:28,height:28,borderRadius:'50%',cursor:'pointer',fontSize:14,display:'flex',alignItems:'center',justifyContent:'center'},
+  apMsgs:{flex:1,overflowY:'auto',padding:'14px',display:'flex',flexDirection:'column',gap:10,background:'var(--surface-2)'},
+  apMsg:{borderRadius:10,padding:'10px 14px',maxWidth:'92%',lineHeight:1.5,fontSize:12.5},
+  apMsgU:{background:'var(--green-soft)',alignSelf:'flex-end',borderBottomRightRadius:4},
+  apMsgAI:{background:'var(--surface)',alignSelf:'flex-start',border:'1px solid var(--line)',borderBottomLeftRadius:4},
   apMsgLabel:{fontSize:9,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:4},
-  apMsgText:{color:'#333',lineHeight:1.6},
-  apInputWrap:{display:'flex',gap:8,padding:'12px 14px',borderTop:'1px solid #e0e0e0',background:'#fff'},
-  apInput:{flex:1,padding:'10px 14px',border:'1px solid #d0d7de',borderRadius:10,fontSize:13,outline:'none'},
-  apSend:{padding:'10px 16px',background:'#1976d2',color:'#fff',border:'none',borderRadius:10,fontWeight:600,cursor:'pointer',fontSize:13},
+  apMsgText:{color:'var(--ink)',lineHeight:1.6},
+  apInputWrap:{display:'flex',gap:8,padding:'12px 14px',borderTop:'1px solid var(--line)',background:'var(--surface)'},
+  apInput:{flex:1,padding:'10px 14px',border:'1px solid var(--line)',borderRadius:8,fontSize:13,outline:'none',background:'var(--surface)',color:'var(--ink)'},
+  apSend:{padding:'10px 16px',background:'var(--green)',color:'#fff',border:'none',borderRadius:8,fontWeight:600,cursor:'pointer',fontSize:13},
 };
 
 // ================================================================
@@ -1554,7 +1553,7 @@ function EKGViewer(props) {
               &#8592; Home
             </button>
           )}
-          <div style={ST.hIcon}>&#9889;</div>
+          <div style={ST.hIcon}><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.6' strokeLinecap='round' strokeLinejoin='round'><path d='M2 12h4l2-6 4 12 2.5-7 1.5 3H22'/></svg></div>
           <div>
             <div style={ST.hTitle}>Practice ECGs</div>
             <div style={ST.hSub}>Intro reference, guided cases, and timed test</div>
@@ -1563,19 +1562,19 @@ function EKGViewer(props) {
         <div style={ST.modeToggle}>
           <button onClick={function(){switchMode('teaching');}}
             style={Object.assign({},ST.modeBtn,mode==='teaching'?ST.modeBtnActive:{})}>
-            &#128218; Intro ECG
+            Intro ECG
           </button>
           <button onClick={function(){switchMode('practice');}}
             style={Object.assign({},ST.modeBtn,mode==='practice'?ST.modeBtnActiveR:{})}>
-            &#127947; Cases
+            Cases
           </button>
           <button onClick={function(){switchMode('exam');}}
-            style={Object.assign({},ST.modeBtn,mode==='exam'?{background:'#ef6c00',color:'#fff',boxShadow:'0 2px 8px rgba(239,108,0,0.4)'}:{})}>
-            &#9201; Test
+            style={Object.assign({},ST.modeBtn,mode==='exam'?ST.modeBtnActive:{})}>
+            Test
           </button>
         </div>
         <div style={ST.hRight}>
-          <div style={Object.assign({},ST.badge,mode==='exam'?{background:'rgba(239,108,0,0.15)',color:'#ef6c00'}:{})}>{mode==='teaching'?'INTRO ECG':mode==='practice'?'CASES':'TEST MODE'}</div>
+          <div style={Object.assign({},ST.badge,mode==='exam'?{background:'var(--green-soft)',color:'var(--green-deep)'}:{})}>{mode==='teaching'?'INTRO ECG':mode==='practice'?'CASES':'TEST MODE'}</div>
           <div style={ST.hInfo}>
             {mode==='teaching'?'Anterior STEMI \u2022 62yo Male \u2022 75 bpm':mode==='exam'?'Timed diagnosis drill':CASES[cIdx].title+' \u2022 '+CASES[cIdx].clinical.split('\u2022')[0].trim()}
           </div>
@@ -1585,7 +1584,7 @@ function EKGViewer(props) {
       {/* TOOLBAR */}
       <div style={ST.toolbar}>
         <div style={ST.tGroup}>
-          <span style={ST.tLabel}>&#128269;</span>
+          <span style={ST.tLabel}></span>
           <button onClick={function(){setZoom(function(z){return Math.max(0.5,z-0.25);});}} style={ST.tBtn}>&minus;</button>
           <span style={ST.tVal}>{Math.round(zoom*100)}%</span>
           <button onClick={function(){setZoom(function(z){return Math.min(3,z+0.25);});}} style={ST.tBtn}>+</button>
@@ -1594,33 +1593,33 @@ function EKGViewer(props) {
         <div style={ST.tDiv}/>
         <button onClick={function(){setTool(function(t2){return t2==='caliper'?'pointer':'caliper';});setCalPts([]);}}
           style={Object.assign({},ST.tBtn,ST.tWide,tool==='caliper'?ST.tActive:{})}>
-          &#128207; Calipers
+          Calipers
         </button>
         {mode==='teaching'&&(
           <React.Fragment>
             <button onClick={function(){setShowAnn(function(a){return!a;});}}
               style={Object.assign({},ST.tBtn,ST.tWide,showAnn?ST.tActive:{})}>
-              &#127991; Annotations
+              Annotations
             </button>
             <button onClick={function(){setShowComp(function(c2){return!c2;});}}
               style={Object.assign({},ST.tBtn,ST.tWide,showComp?ST.tActive:{})}>
-              &#128202; Normal Overlay
+              Normal Overlay
             </button>
           </React.Fragment>
         )}
         {mode==='practice'&&explainData&&(
           <button onClick={function(){setExplainOn(function(e){return!e;});}}
-            style={Object.assign({},ST.tBtn,ST.tWide,explainOn?{background:'#6a1b9a',color:'#fff',borderColor:'#6a1b9a'}:{})}>
-            &#128161; {explainOn?'Hide explanation':'Explain'}
+            style={Object.assign({},ST.tBtn,ST.tWide,explainOn?ST.tActive:{})}>
+            {explainOn?'Hide explanation':'Explain'}
           </button>
         )}
         {calM&&(
           <React.Fragment>
             <div style={ST.tDiv}/>
             <div style={ST.measBox}>
-              <span style={ST.measItem}>&#9201; <b>{calM.ms}ms</b></span>
-              <span style={ST.measItem}>&#128208; <b>{calM.mv}mV</b></span>
-              {calM.hr>20&&calM.hr<300&&<span style={ST.measItem}>&#10084; <b>~{calM.hr}bpm</b></span>}
+              <span style={ST.measItem}><b>{calM.ms}ms</b></span>
+              <span style={ST.measItem}><b>{calM.mv}mV</b></span>
+              {calM.hr>20&&calM.hr<300&&<span style={ST.measItem}><b>~{calM.hr}bpm</b></span>}
             </div>
           </React.Fragment>
         )}
@@ -1634,9 +1633,9 @@ function EKGViewer(props) {
           </div>
 
           {explainOn&&explainData&&(
-            <div style={{padding:'12px 18px',background:'#f6f0fb',borderTop:'2px solid #6a1b9a',flexShrink:0,maxHeight:'34vh',overflowY:'auto'}}>
+            <div style={{padding:'12px 18px',background:'var(--green-soft)',borderTop:'2px solid var(--green)',flexShrink:0,maxHeight:'34vh',overflowY:'auto'}}>
               <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8}}>
-                <span style={{fontSize:11,fontWeight:700,color:'#6a1b9a',textTransform:'uppercase',letterSpacing:'0.5px'}}>&#128161; Why this is {explainCase.dxLabel}</span>
+                <span style={{fontSize:11,fontWeight:700,color:'var(--green-deep)',textTransform:'uppercase',letterSpacing:'0.5px'}}>Why this is {explainCase.dxLabel}</span>
               </div>
               <div style={{display:'flex',flexDirection:'column',gap:8}}>
                 {explainData.map(function(e,i){return(
@@ -1659,20 +1658,20 @@ function EKGViewer(props) {
           )}
 
           <div style={ST.statusBar}>
-            {tool==='caliper'&&<span style={{color:'#0066cc'}}>&#128207; Click two points to measure</span>}
+            {tool==='caliper'&&<span style={{color:'#0066cc'}}>Click two points to measure</span>}
             {tool!=='caliper'&&!hover&&mode==='teaching'&&<span style={{color:'#999'}}>Hover over waveforms to identify components &bull; Use toolbar for tools</span>}
             {tool!=='caliper'&&mode==='practice'&&!hover&&<span style={{color:'#999'}}>Use calipers to measure intervals &bull; Discuss findings with READER &rarr;</span>}
-            {hover&&<span style={{color:hover.seg.color}}>&#128269; <strong>{hover.seg.label}</strong> &mdash; {hover.seg.desc}</span>}
-            {showComp&&<span style={{color:'#1976d2',marginLeft:16}}>&#128202; Blue dashed = normal</span>}
+            {hover&&<span style={{color:hover.seg.color}}><strong>{hover.seg.label}</strong> - {hover.seg.desc}</span>}
+            {showComp&&<span style={{color:'#1976d2',marginLeft:16}}>Blue dashed = normal</span>}
           </div>
 
           {mode==='teaching'&&(
             <div style={ST.teachBottom}>
-              <div style={ST.teachIcon}>&#129505;</div>
+              <div style={ST.teachIcon}><svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'><path d='M2 12h4l2-6 4 12 2.5-7 1.5 3H22'/></svg></div>
               <div>
                 <div style={ST.teachTitle}>Teaching EKG: Anterior STEMI</div>
                 <div style={ST.teachDesc}>Explore this EKG using the tools above. Toggle <b>Annotations</b> to see labeled wave components. Use <b>Normal Overlay</b> to compare against a healthy EKG. Try the <b>Calipers</b> to measure intervals.</div>
-                <div style={ST.teachHint}>&#128161; Tip: Hover over any part of the waveform to learn what it represents.</div>
+                <div style={ST.teachHint}>Tip: Hover over any part of the waveform to learn what it represents.</div>
               </div>
             </div>
           )}
@@ -1683,7 +1682,7 @@ function EKGViewer(props) {
           <div style={ST.reader}>
             <div style={ST.rHead}>
               <div>
-                <div style={ST.rHeadTitle}>&#128300; READER</div>
+                <div style={ST.rHeadTitle}>READER</div>
                 <div style={ST.rHeadSub}>EKG Interpretation Tutor</div>
               </div>
               <div style={ST.rProgress}>
@@ -1698,18 +1697,18 @@ function EKGViewer(props) {
                 <button key={i} onClick={function(){setCIdx(i);}}
                   title={missed.indexOf(i)!==-1?'Missed in exam - review':''}
                   style={Object.assign({},ST.caseTab,i===cIdx?ST.caseTabActive:{})}>
-                  {c2.title}{missed.indexOf(i)!==-1&&<span style={{display:'inline-block',width:6,height:6,borderRadius:'50%',background:'#ef6c00',marginLeft:4,verticalAlign:'middle'}}/>}
+                  {c2.title}{missed.indexOf(i)!==-1&&<span style={{display:'inline-block',width:6,height:6,borderRadius:'50%',background:'#b8894b',marginLeft:4,verticalAlign:'middle'}}/>}
                 </button>
               );})}
             </div>
 
             <div style={ST.clinical}>
               <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                <div style={ST.clinLabel}>&#128203; Clinical Context</div>
+                <div style={ST.clinLabel}>Clinical Context</div>
                 {CASES[cIdx].difficulty&&(
                   <span style={{fontSize:9,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.5px',padding:'2px 8px',borderRadius:10,
                     background:CASES[cIdx].difficulty==='easy'?'#e8f5e9':CASES[cIdx].difficulty==='medium'?'#fff8e1':'#ffebee',
-                    color:CASES[cIdx].difficulty==='easy'?'#2e7d32':CASES[cIdx].difficulty==='medium'?'#e65100':'#c62828'}}>
+                    color:CASES[cIdx].difficulty==='easy'?'#2e7d32':CASES[cIdx].difficulty==='medium'?'#b8894b':'#b5482e'}}>
                     {CASES[cIdx].difficulty}
                   </span>
                 )}
@@ -1720,8 +1719,8 @@ function EKGViewer(props) {
             <div style={ST.rMsgs}>
               {rMsgs.map(function(m,i){return(
                 <div key={i} style={Object.assign({},ST.rMsg,m.role==='u'?ST.rMsgU:ST.rMsgR)}>
-                  {m.role!=='u'&&<div style={ST.rMsgLabel}>&#128300; READER</div>}
-                  {m.role==='u'&&<div style={Object.assign({},ST.rMsgLabel,{color:'#1565c0'})}>&#129489; You</div>}
+                  {m.role!=='u'&&<div style={ST.rMsgLabel}>READER</div>}
+                  {m.role==='u'&&<div style={Object.assign({},ST.rMsgLabel,{color:'#1565c0'})}>You</div>}
                   <div style={ST.rMsgText}>{renderMd(m.text)}</div>
                 </div>
               );})}
@@ -1743,9 +1742,9 @@ function EKGViewer(props) {
         {/* EXAM SIDEBAR */}
         {mode==='exam'&&(
           <div style={ST.reader}>
-            <div style={Object.assign({},ST.rHead,{background:'linear-gradient(135deg,#e65100,#ef6c00,#f57c00)'})}>
+            <div style={ST.rHead}>
               <div>
-                <div style={ST.rHeadTitle}>&#9201; TEST</div>
+                <div style={ST.rHeadTitle}>TEST</div>
                 <div style={ST.rHeadSub}>Diagnosis drill</div>
               </div>
               <div style={ST.rProgress}>{!examStarted?'Setup':examDone?'Complete':'Q '+(examIdx+1)+'/'+examOrder.length}</div>
@@ -1759,7 +1758,7 @@ function EKGViewer(props) {
               var diffOptions=[['mixed','Mixed',CASES.length],['easy','Easy',counts.easy],['medium','Medium',counts.medium],['hard','Hard',counts.hard]];
               var timeOptions=[[60,'60s'],[90,'90s'],[120,'120s'],[0,'Untimed']];
               var Btn=function(active,label,sub,onClick,key){return(
-                <button key={key} onClick={onClick} style={{padding:'9px 10px',borderRadius:9,border:'1.5px solid '+(active?'#ef6c00':'#e0e0e0'),background:active?'#fff3e0':'#fff',color:active?'#e65100':'#444',cursor:'pointer',fontSize:12.5,fontWeight:active?700:500,textAlign:'center',flex:'1 1 auto',minWidth:64}}>
+                <button key={key} onClick={onClick} style={{padding:'9px 10px',borderRadius:9,border:'1.5px solid '+(active?'var(--green)':'var(--line)'),background:active?'var(--green-soft)':'var(--surface)',color:active?'var(--green-deep)':'var(--ink-soft)',cursor:'pointer',fontSize:12.5,fontWeight:active?700:500,textAlign:'center',flex:'1 1 auto',minWidth:64}}>
                   {label}{sub!=null&&<span style={{display:'block',fontSize:10,fontWeight:500,color:'#999',marginTop:1}}>{sub}</span>}
                 </button>);};
               return(
@@ -1775,7 +1774,7 @@ function EKGViewer(props) {
                     <div style={{fontSize:11,fontWeight:700,color:'#8b949e',textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:7}}>Number of questions <span style={{color:'#bbb',fontWeight:500}}>({pool} available)</span></div>
                     <div style={{display:'flex',flexWrap:'wrap',gap:6}}>
                       {lenOptions.map(function(o){var disabled=(o!=='all'&&o>pool);return(
-                        <button key={o} disabled={disabled} onClick={function(){setExamLen(o);}} style={{padding:'9px 10px',borderRadius:9,border:'1.5px solid '+(examLen===o?'#ef6c00':'#e0e0e0'),background:examLen===o?'#fff3e0':'#fff',color:disabled?'#ccc':(examLen===o?'#e65100':'#444'),cursor:disabled?'default':'pointer',fontSize:12.5,fontWeight:examLen===o?700:500,flex:'1 1 auto',minWidth:52}}>{o==='all'?'All '+pool:o}</button>);})}
+                        <button key={o} disabled={disabled} onClick={function(){setExamLen(o);}} style={{padding:'9px 10px',borderRadius:9,border:'1.5px solid '+(examLen===o?'var(--green)':'var(--line)'),background:examLen===o?'var(--green-soft)':'var(--surface)',color:disabled?'var(--ink-faint)':(examLen===o?'var(--green-deep)':'var(--ink-soft)'),cursor:disabled?'default':'pointer',fontSize:12.5,fontWeight:examLen===o?700:500,flex:'1 1 auto',minWidth:52}}>{o==='all'?'All '+pool:o}</button>);})}
                     </div>
                   </div>
                   <div>
@@ -1785,7 +1784,7 @@ function EKGViewer(props) {
                     </div>
                   </div>
                   <button onClick={function(){startExam(examDiff,examLen,examSecsPer);}}
-                    style={{marginTop:4,padding:'13px 0',border:'none',borderRadius:10,background:'#ef6c00',color:'#fff',fontWeight:700,cursor:'pointer',fontSize:14}}>
+                    style={{marginTop:4,padding:'13px 0',border:'none',borderRadius:8,background:'var(--green)',color:'#fff',fontWeight:700,cursor:'pointer',fontSize:14}}>
                     Begin test &rarr;
                   </button>
                 </div>
@@ -1803,12 +1802,12 @@ function EKGViewer(props) {
                   </div>
                 )}
                 <div style={ST.clinical}>
-                  <div style={ST.clinLabel}>&#128203; Clinical Context</div>
+                  <div style={ST.clinLabel}>Clinical Context</div>
                   <div style={ST.clinText}>{CASES[examOrder[examIdx]].clinical}</div>
                 </div>
                 <div style={{flex:1,padding:16,display:'flex',flexDirection:'column',gap:12,overflowY:'auto',minHeight:0}}>
                   <p style={{fontSize:13,color:'#57606a',lineHeight:1.6,margin:0}}>
-                    Read the 12-lead and type the single most likely diagnosis. Calipers allowed. {examSecsPer>0?examSecsPer+' seconds per case':'Untimed'} &mdash; missed cases are flagged for review in the Cases tab.
+                    Read the 12-lead and type the single most likely diagnosis. Calipers allowed. {examSecsPer>0?examSecsPer+' seconds per case':'Untimed'} - missed cases are flagged for review in the Cases tab.
                   </p>
                   {examFeedback&&(
                     <div style={{padding:'12px 14px',borderRadius:10,background:examFeedback.ok?'#e8f5e9':'#ffebee',border:'1px solid '+(examFeedback.ok?'#a5d6a7':'#ef9a9a')}}>
@@ -1827,7 +1826,7 @@ function EKGViewer(props) {
                       placeholder="Your diagnosis..."
                       style={ST.rInput}/>
                     <button onClick={function(){submitExam(examInput);}} disabled={!!examFeedback}
-                      style={Object.assign({},ST.rSend,{background:'#ef6c00'})}>&rarr;</button>
+                      style={ST.rSend}>&rarr;</button>
                   </div>
                 </div>
               </div>
@@ -1850,14 +1849,14 @@ function EKGViewer(props) {
                     </div>
                     <button onClick={function(){pendingExplainRef.current=a.caseIdx;setCIdx(a.caseIdx);switchMode('practice');}}
                       title="Review this ECG with the diagnostic segments highlighted"
-                      style={{flexShrink:0,fontSize:11,fontWeight:700,color:'#6a1b9a',background:'#f6f0fb',border:'1px solid #d9c2ea',borderRadius:7,padding:'5px 9px',cursor:'pointer'}}>
-                      &#128161; Explain
+                      style={{flexShrink:0,fontSize:11,fontWeight:700,color:'var(--green-deep)',background:'var(--green-soft)',border:'1px solid var(--green-mid)',borderRadius:7,padding:'5px 9px',cursor:'pointer'}}>
+                      Explain
                     </button>
                   </div>
                 );})}
                 <button onClick={function(){setExamStarted(false);setExamDone(false);}}
-                  style={{padding:'11px 0',border:'none',borderRadius:10,background:'#ef6c00',color:'#fff',fontWeight:700,cursor:'pointer',fontSize:13}}>
-                  &#8635; New test
+                  style={{padding:'11px 0',border:'none',borderRadius:8,background:'var(--green)',color:'#fff',fontWeight:700,cursor:'pointer',fontSize:13}}>
+                  New test
                 </button>
                 {missed.length>0&&(
                   <button onClick={function(){var first=missed[0];switchMode('practice');setCIdx(first);}}
@@ -1881,9 +1880,9 @@ function EKGViewer(props) {
             <div style={ST.bubbleArrow}/>
           </div>
         )}
-        <button onClick={function(){setAtlasOpen(function(o){return!o;});setAtlasTip(false);}}
+        <button onClick={function(){setAtlasOpen(function(o){return!o;});setAtlasTip(false);}} title="Ask ATLAS"
           style={Object.assign({},ST.heartBtn,atlasOpen?ST.heartBtnActive:{})}>
-          &#10084;&#65039;
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12h4l2-6 4 12 2.5-7 1.5 3H22"/></svg>
         </button>
       </div>
 
@@ -1892,16 +1891,16 @@ function EKGViewer(props) {
         <div style={ST.atlasPopup}>
           <div style={ST.apHead}>
             <div>
-              <div style={ST.apTitle}>&#128153; ATLAS</div>
-              <div style={ST.apSub}>Learning Assistant &mdash; ask anything</div>
+              <div style={ST.apTitle}>ATLAS</div>
+              <div style={ST.apSub}>Learning Assistant - ask anything</div>
             </div>
             <button onClick={function(){setAtlasOpen(false);}} style={ST.apX}>&times;</button>
           </div>
           <div style={ST.apMsgs}>
             {aMsgs.map(function(m,i){return(
               <div key={i} style={Object.assign({},ST.apMsg,m.role==='user'?ST.apMsgU:ST.apMsgAI)}>
-                {m.role!=='user'&&<div style={Object.assign({},ST.apMsgLabel,{color:'#1565c0'})}>&#129302; ATLAS</div>}
-                {m.role==='user'&&<div style={Object.assign({},ST.apMsgLabel,{color:'#555'})}>&#129489; You</div>}
+                {m.role!=='user'&&<div style={Object.assign({},ST.apMsgLabel,{color:'#1565c0'})}>ATLAS</div>}
+                {m.role==='user'&&<div style={Object.assign({},ST.apMsgLabel,{color:'#555'})}>You</div>}
                 <div style={ST.apMsgText}>{renderMd(m.text)}</div>
               </div>
             );})}
