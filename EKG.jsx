@@ -696,6 +696,71 @@ var CASES=[
 ];
 
 // ================================================================
+// EXPLAIN OVERLAYS - keyed by dxLabel. Each entry highlights the
+// diagnostic segment(s) that drive the read/prognosis, so the "Explain"
+// button can point right at them. seg matches a SEGS id (p/pr/qrs/st/t).
+// ================================================================
+var C = { elev: '#e65100', depr: '#1565c0', wave: '#6a1b9a', qrs: '#c62828', p: '#2e7d32' };
+var EXPLAIN_BY_LABEL = {
+  'Inferior STEMI': [
+    { leads: ['II', 'III', 'aVF'], seg: 'st', color: C.elev, note: 'ST elevation in the inferior leads (II, III, aVF) - the infarct territory. Usually an RCA occlusion.' },
+    { leads: ['I', 'aVL'], seg: 'st', color: C.depr, note: 'Reciprocal ST depression in I and aVL confirms a true STEMI and localizes the culprit.' },
+  ],
+  'AFib with RVR': [
+    { leads: ['II'], seg: 'p', color: C.p, note: 'No organized P waves - a fibrillatory baseline. Combined with irregularly irregular R-R, this is atrial fibrillation.' },
+  ],
+  'RBBB': [
+    { leads: ['V1'], seg: 'qrs', color: C.qrs, note: 'rSR\' ("bunny ears") in V1 with a wide QRS - the hallmark of RBBB (MaRRoW: M in V1 = Right).' },
+    { leads: ['V6', 'I'], seg: 'qrs', color: C.qrs, note: 'Wide terminal S wave in the lateral leads (I, V6) - late rightward forces.' },
+  ],
+  'Anterior STEMI': [
+    { leads: ['V1', 'V2', 'V3', 'V4'], seg: 'st', color: C.elev, note: 'ST elevation across the anterior precordial leads (V1-V4), maximal V2-V3 - LAD territory, "the widow-maker."' },
+    { leads: ['II', 'III', 'aVF'], seg: 'st', color: C.depr, note: 'Reciprocal inferior ST depression.' },
+  ],
+  'Inferior STEMI + RV involvement': [
+    { leads: ['II', 'III', 'aVF'], seg: 'st', color: C.elev, note: 'Inferior ST elevation (III > II) - proximal RCA.' },
+    { leads: ['V1'], seg: 'st', color: C.elev, note: 'ST elevation in V1 points to right ventricular involvement - avoid nitrates, the RV is preload-dependent.' },
+    { leads: ['I', 'aVL'], seg: 'st', color: C.depr, note: 'Reciprocal depression in I and aVL.' },
+  ],
+  'Lateral STEMI': [
+    { leads: ['I', 'aVL', 'V5', 'V6'], seg: 'st', color: C.elev, note: 'ST elevation in the lateral leads (I, aVL, V5, V6) - circumflex territory.' },
+    { leads: ['II', 'III', 'aVF'], seg: 'st', color: C.depr, note: 'Reciprocal inferior depression.' },
+  ],
+  'Posterior STEMI': [
+    { leads: ['V1', 'V2', 'V3'], seg: 'st', color: C.depr, note: 'Marked ST depression with tall R waves in V1-V3 - a mirror image of posterior ST elevation. Confirm with posterior leads V7-V9.' },
+  ],
+  'Ventricular tachycardia': [
+    { leads: ['II', 'V1'], seg: 'qrs', color: C.qrs, note: 'Wide, regular, monomorphic QRS at a fast rate. In a patient with prior MI this is VT until proven otherwise; look for AV dissociation.' },
+  ],
+  'Complete (third-degree) heart block': [
+    { leads: ['II'], seg: 'p', color: C.p, note: 'P waves march out at their own rate, independent of the QRS - complete AV dissociation. The narrow escape is junctional.' },
+    { leads: ['II'], seg: 'qrs', color: C.qrs, note: 'The ventricular escape is slow (~40) and unrelated to the P waves.' },
+  ],
+  'LBBB': [
+    { leads: ['V1'], seg: 'qrs', color: C.qrs, note: 'Deep, wide QS in V1 with a wide QRS - LBBB (WiLLiaM: W in V1 = Left).' },
+    { leads: ['V6', 'I'], seg: 'qrs', color: C.qrs, note: 'Broad, notched, monophasic R in the lateral leads (I, V6), no septal Q.' },
+  ],
+  'Bifascicular block (RBBB + LAFB)': [
+    { leads: ['V1'], seg: 'qrs', color: C.qrs, note: 'rSR\' in V1 = RBBB.' },
+    { leads: ['aVF'], seg: 'qrs', color: C.depr, note: 'Left axis deviation (negative aVF) = left anterior fascicular block. RBBB + LAFB = bifascicular block - with syncope, think pacemaker.' },
+  ],
+  'Hyperkalemia': [
+    { leads: ['V2', 'V3', 'V4'], seg: 't', color: C.wave, note: 'Tall, narrow, peaked ("tented") T waves - the earliest and most classic sign of hyperkalemia.' },
+    { leads: ['II'], seg: 'qrs', color: C.qrs, note: 'As K rises the QRS widens and P waves flatten - a warning of impending arrest.' },
+  ],
+  'Hypokalemia': [
+    { leads: ['V2', 'V3', 'V4'], seg: 't', color: C.wave, note: 'Flattened T waves with a prominent U wave following - the giveaway of hypokalemia (replace Mg too).' },
+  ],
+  'Ventricular-paced rhythm': [
+    { leads: ['V1', 'V2'], seg: 'p', color: C.p, note: 'A sharp pacing spike immediately before each QRS.' },
+    { leads: ['V1', 'V6'], seg: 'qrs', color: C.qrs, note: 'Wide, LBBB-like QRS from RV-apical pacing. Standard ischemia criteria do not apply.' },
+  ],
+  'AFib with RVR (post-op)': [
+    { leads: ['II'], seg: 'p', color: C.p, note: 'No organized P waves and an irregularly irregular rhythm - atrial fibrillation. New post-op AF: hunt the trigger (pain, volume, electrolytes, hypoxia).' },
+  ],
+};
+
+// ================================================================
 // ATLAS RESPONSE BANK
 // ================================================================
 var ATLAS_BANK=[
@@ -923,6 +988,7 @@ function EKGViewer(props) {
 
   var _s13=useState(false);var atlasOpen=_s13[0],setAtlasOpen=_s13[1];
   var _s14=useState(true);var atlasTip=_s14[0],setAtlasTip=_s14[1];
+  var _sex=useState(false);var explainOn=_sex[0],setExplainOn=_sex[1];
   var _s15=useState([{role:'ai',text:"Hi! I'm **ATLAS**, your EKG learning assistant.\n\nAsk me about any concept - P waves, QRS, ST segments, axis, rate, intervals, rhythms, anything.\n\nI'm always here. Just click me anytime!"}]);
   var aMsgs=_s15[0],setAMsgs=_s15[1];
   var _s16=useState('');var aInput=_s16[0],setAInput=_s16[1];
@@ -946,6 +1012,7 @@ function EKGViewer(props) {
   var svgRef=useRef(null);
   var rEndRef=useRef(null);
   var aEndRef=useRef(null);
+  var pendingExplainRef=useRef(null); // case idx to auto-open Explain on after a jump
 
   useEffect(function(){
     if(atlasTip){var t=setTimeout(function(){setAtlasTip(false);},8000);return function(){clearTimeout(t);};}
@@ -958,6 +1025,14 @@ function EKGViewer(props) {
       setRStep(0);setWrongCt(0);setRInput('');
     }
   },[mode,cIdx]);
+
+  // The case whose explain overlay is active (Cases mode only).
+  var explainCase=mode==='practice'?CASES[cIdx]:null;
+  var explainData=(explainCase&&(explainCase.explain||EXPLAIN_BY_LABEL[explainCase.dxLabel]))||null;
+  // Which lead+seg pairs to highlight right now.
+  var explainHi={};
+  if(explainOn&&explainData){explainData.forEach(function(e){e.leads.forEach(function(ld){explainHi[ld+'-'+e.seg]={color:e.color};});});}
+  var segById={};SEGS.forEach(function(s){segById[s.id]=s;});
 
   var saveMissed=function(arr){try{localStorage.setItem('clinai_ekg_missed',JSON.stringify(arr));}catch(e){}};
 
@@ -1064,6 +1139,11 @@ function EKGViewer(props) {
   var cellPos=function(ri,ci){return{x:ML+ci*CW,y:MT+ri*CH,cy:MT+ri*CH+CH/2};};
   var rhythmY=MT+ROWS*CH+10;
   var numCyc=Math.floor(CDUR/CYC);
+
+  useEffect(function(){
+    if(mode==='practice'&&pendingExplainRef.current===cIdx){setExplainOn(true);pendingExplainRef.current=null;}
+    else{setExplainOn(false);}
+  },[cIdx,mode]);
 
   var switchMode=useCallback(function(m){
     setMode(m);setCalPts([]);setTool('pointer');setHover(null);
@@ -1192,6 +1272,24 @@ function EKGViewer(props) {
                   </g>);
                 });
               })}
+
+              {/* EXPLAIN overlay: highlight the diagnostic segment in this lead */}
+              {(function(){
+                var seg=null;var col=null;
+                SEGS.forEach(function(sg){if(explainHi[lead+'-'+sg.id]){seg=sg;col=explainHi[lead+'-'+sg.id].color;}});
+                if(!seg)return null;
+                return(
+                  <g key={'ex-'+lead} style={{pointerEvents:'none'}}>
+                    <rect x={x+1} y={y+1} width={CW-2} height={CH-2} fill={col+'0e'} stroke={col} strokeWidth="1.2" rx="3"/>
+                    {Array.from({length:numCyc},function(_,c2){
+                      var sx=x+(c2*CYC+seg.s)*PX_S,sw=(seg.e-seg.s)*PX_S;
+                      return <rect key={'exs'+c2} x={sx} y={y+14} width={sw} height={CH-18} fill={col+'2e'} stroke={col} strokeWidth="1" strokeDasharray="2,1.5" rx="2"/>;
+                    })}
+                    <rect x={x+CW-30} y={y+2} width={28} height={11} rx={2} fill={col}/>
+                    <text x={x+CW-16} y={y+10.5} fontSize="7" fill="#fff" textAnchor="middle" fontWeight="700" fontFamily="sans-serif">{seg.id==='pr'?'PR':seg.id==='st'?'ST':seg.id.toUpperCase()}</text>
+                  </g>
+                );
+              })()}
             </g>
           );
         });})}
@@ -1299,6 +1397,12 @@ function EKGViewer(props) {
             </button>
           </React.Fragment>
         )}
+        {mode==='practice'&&explainData&&(
+          <button onClick={function(){setExplainOn(function(e){return!e;});}}
+            style={Object.assign({},ST.tBtn,ST.tWide,explainOn?{background:'#6a1b9a',color:'#fff',borderColor:'#6a1b9a'}:{})}>
+            &#128161; {explainOn?'Hide explanation':'Explain'}
+          </button>
+        )}
         {calM&&(
           <React.Fragment>
             <div style={ST.tDiv}/>
@@ -1317,6 +1421,22 @@ function EKGViewer(props) {
           <div style={{flex:'999 1 520px',minWidth:0,overflow:zoom>1?'auto':'hidden',cursor:tool==='caliper'?'crosshair':'default'}}>
             {renderEKG()}
           </div>
+
+          {explainOn&&explainData&&(
+            <div style={{padding:'12px 18px',background:'#f6f0fb',borderTop:'2px solid #6a1b9a',flexShrink:0,maxHeight:'34vh',overflowY:'auto'}}>
+              <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8}}>
+                <span style={{fontSize:11,fontWeight:700,color:'#6a1b9a',textTransform:'uppercase',letterSpacing:'0.5px'}}>&#128161; Why this is {explainCase.dxLabel}</span>
+              </div>
+              <div style={{display:'flex',flexDirection:'column',gap:8}}>
+                {explainData.map(function(e,i){return(
+                  <div key={i} style={{display:'flex',gap:10,alignItems:'flex-start'}}>
+                    <span style={{flexShrink:0,fontSize:10,fontWeight:700,color:'#fff',background:e.color,borderRadius:5,padding:'3px 8px',minWidth:52,textAlign:'center'}}>{e.leads.join(', ')}</span>
+                    <span style={{fontSize:13,color:'#333',lineHeight:1.5}}>{e.note}</span>
+                  </div>
+                );})}
+              </div>
+            </div>
+          )}
 
           {hover&&mode==='teaching'&&(
             <div style={Object.assign({},ST.tooltip,{left:hover.cx+18,top:hover.cy-80})}>
@@ -1513,10 +1633,15 @@ function EKGViewer(props) {
                 {examAnswers.map(function(a,i){return(
                   <div key={i} style={{display:'flex',alignItems:'center',gap:10,padding:'9px 12px',borderRadius:9,background:'#fff',border:'1px solid #e5e7eb'}}>
                     <span style={{fontSize:15,color:a.ok?'#2e7d32':'#c62828',flexShrink:0}}>{a.ok?'\u2713':a.timedOut?'\u23f1':'\u2717'}</span>
-                    <div style={{minWidth:0}}>
+                    <div style={{minWidth:0,flex:1}}>
                       <div style={{fontSize:12.5,fontWeight:600,color:'#24292f'}}>{CASES[a.caseIdx].dxLabel}</div>
                       <div style={{fontSize:11,color:'#8b949e'}}>{CASES[a.caseIdx].title}{a.ok?'':' \u2022 flagged for review'}</div>
                     </div>
+                    <button onClick={function(){pendingExplainRef.current=a.caseIdx;setCIdx(a.caseIdx);switchMode('practice');}}
+                      title="Review this ECG with the diagnostic segments highlighted"
+                      style={{flexShrink:0,fontSize:11,fontWeight:700,color:'#6a1b9a',background:'#f6f0fb',border:'1px solid #d9c2ea',borderRadius:7,padding:'5px 9px',cursor:'pointer'}}>
+                      &#128161; Explain
+                    </button>
                   </div>
                 );})}
                 <button onClick={function(){setExamStarted(false);setExamDone(false);}}
