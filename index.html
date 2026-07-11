@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECG Trainer — Queen's University</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+      background: #eef1f4;
+      color: #1a1a1a;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px;
+    }
+
+    #root { max-width: 1500px; margin: 0 auto; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #c8ccd2; border-radius: 3px; }
+  </style>
+
+  <!-- Vendored locally (no CDN) so this runs on restricted/internal networks. -->
+  <script src="vendor/react.production.min.js" crossorigin="anonymous"></script>
+  <script src="vendor/react-dom.production.min.js" crossorigin="anonymous"></script>
+  <script src="vendor/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="EKG.jsx"></script>
+  <script type="text/babel">
+    ReactDOM.createRoot(document.getElementById('root')).render(<EKGViewer />);
+  </script>
+</body>
+</html>
