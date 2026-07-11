@@ -693,6 +693,210 @@ var CASES=[
         give:'Rate control with diltiazem or metoprolol; treat triggers; and make the anticoagulation decision explicitly - balancing stroke risk against post-op bleeding, with the surgical team.'},
     ],
   },
+
+  // ---- Cases from the teaching-deck examples ----
+  {
+    title:'Case 16',difficulty:'medium',
+    dx:/flutter/i,dxLabel:'Atrial flutter (2:1)',
+    clinical:'59M • Palpitations + mild dyspnea • ED • Regular narrow tachycardia ~150 • BP 118/74',
+    params:mkP({},{noP:true,flutter:true,cyc:0.4}),
+    explain:[
+      {leads:['II','III','aVF'],seg:'p',color:'#2e7d32',note:'Sawtooth flutter (F) waves in the inferior leads - continuous atrial activity around 300/min with no isoelectric baseline.'},
+      {leads:['V1'],seg:'qrs',color:'#c62828',note:'Narrow QRS at ~150 (every 2nd flutter wave conducts) - a regular narrow tachycardia at exactly 150 should always make you think flutter with 2:1 block.'},
+    ],
+    summary:'✅ **Case Complete: Atrial Flutter with 2:1 block**\n\n• Sawtooth F waves ~300/min, best in II/III/aVF and V1\n• Ventricular rate ~150 (2:1 conduction)\n• Narrow QRS\n• Hard to rate-control; easy to cardiovert/ablate\n\n💡 **Pearl:** A regular narrow tachycardia at *exactly* 150 is flutter until proven otherwise. Vagal maneuvers or adenosine can unmask the F waves.',
+    steps:[
+      {prompt:'59-year-old, palpitations, regular narrow tachycardia around 150. Rate and regularity first.',
+        check:function(i){var l=i.toLowerCase();return/150|fast|tach/.test(l)&&/regular/.test(l)?'y':/150|regular/.test(l)?'p':'n'},
+        y:'~150 and regular. That exact number is a clue.',p:'Rate AND regularity.',n:'Count it out - a suspiciously round ~150, regular.',give:'Regular, narrow, ~150 - a number that should make you suspicious.'},
+      {prompt:'Look at the baseline in II, III, aVF between QRSs. What do you see?',
+        check:function(i){return/sawtooth|flutter|f wave|saw.?tooth|picket/.test(i.toLowerCase())?'y':/no p|extra|wave/.test(i.toLowerCase())?'p':'n'},
+        y:'Sawtooth flutter waves. There it is.',n:'No flat baseline - a repeating saw-tooth pattern of atrial activity.',give:'Sawtooth F waves at ~300/min - atrial flutter.'},
+      {prompt:'Diagnosis with the conduction ratio, and why the rate is 150.',
+        check:function(i){var l=i.toLowerCase();return/flutter/.test(l)&&/2.?:?.?1|2 to 1|2:1/.test(l)?'y':/flutter/.test(l)?'p':'n'},
+        y:'Atrial flutter with 2:1 block - 300 atrial ÷ 2 = 150 ventricular. Consider rate control, cardioversion, or ablation.\n\n🎉 Nice.',p:'Flutter, yes - what conduction ratio gives a ventricular rate of 150?',
+        n:'Atrial 300, ventricular 150 - so every ___ flutter wave conducts.',give:'Atrial flutter with 2:1 AV conduction (300→150).'},
+    ],
+  },
+  {
+    title:'Case 17',difficulty:'easy',
+    dx:/first.?degree|1st.?degree|prolonged pr|long pr/i,dxLabel:'First-degree AV block',
+    clinical:'70F • Routine pre-op ECG • Asymptomatic • HR 66 • On no AV-nodal drugs',
+    params:mkP({'II':{p:[.20,.02,.028]}},{p:[.15,.02,.028],cyc:0.9}),
+    explain:[
+      {leads:['II'],seg:'pr',color:'#558b2f',note:'Every P wave conducts to a QRS, but the PR interval is uniformly long (> 200 ms / one large box). No dropped beats - that is first-degree AV block.'},
+    ],
+    summary:'✅ **Case Complete: First-degree AV block**\n\n• PR interval > 200 ms (fixed and long)\n• Every P conducts 1:1 - no dropped beats\n• Usually benign; check AV-nodal drugs, ischemia, electrolytes\n\n💡 **Pearl:** First-degree block is a *conduction delay*, not a true block - nothing is dropped.',
+    steps:[
+      {prompt:'70-year-old, asymptomatic, HR 66. Is every P followed by a QRS?',
+        check:function(i){return/yes|every|1:1|conduct/.test(i.toLowerCase())?'y':'n'},
+        y:'Yes - 1:1. So no beats are dropped.',n:'Track each P into the next QRS. Any that fail to conduct?',give:'Every P conducts to a QRS - 1:1.'},
+      {prompt:'Now measure the PR interval. Normal or long?',
+        check:function(i){return/long|prolong|>.?200|wide|big|large/.test(i.toLowerCase())?'y':'n'},
+        y:'Prolonged - more than one large box.',n:'From P onset to QRS onset - more than 200 ms (one large box)?',give:'PR is prolonged, > 200 ms.'},
+      {prompt:'Diagnosis.',
+        check:function(i){return/first.?degree|1st.?degree/.test(i.toLowerCase())?'y':/av block|prolonged pr/.test(i.toLowerCase())?'p':'n'},
+        y:'First-degree AV block. Usually benign - review meds and electrolytes.\n\n🎉 Done.',p:'Which degree of block conducts every beat with a long PR?',
+        n:'Long PR, nothing dropped = ___-degree AV block.',give:'First-degree AV block.'},
+    ],
+  },
+  {
+    title:'Case 18',difficulty:'hard',
+    dx:/mobitz.?(ii|2)|second.?degree|2nd.?degree|type.?(ii|2)/i,dxLabel:'Second-degree AV block, Mobitz II',
+    clinical:'68M • Presyncope • HR ~55, irregular • Anterior MI 3 months ago',
+    params:mkP({},{cyc:0.85,dropEvery:4}),
+    explain:[
+      {leads:['II'],seg:'p',color:'#2e7d32',note:'The P waves march out regularly, but intermittently a P is NOT followed by a QRS - a dropped beat with a CONSTANT PR on the conducted beats. That is Mobitz II.'},
+    ],
+    summary:'✅ **Case Complete: Mobitz II (second-degree AV block)**\n\n• Constant PR on conducted beats, then a sudden dropped QRS\n• No progressive PR lengthening (that would be Mobitz I / Wenckebach)\n• Infranodal - high risk of progression to complete block → pacemaker\n\n💡 **Pearl:** Mobitz II is the dangerous second-degree block. Post-anterior-MI with presyncope, this is a pacing conversation.',
+    steps:[
+      {prompt:'68-year-old, presyncope, prior anterior MI. The rhythm is regular then a beat is missing. Are the P waves regular?',
+        check:function(i){return/yes|regular|march/.test(i.toLowerCase())?'y':'n'},
+        y:'P waves march out regularly.',n:'Ignore the QRSs for a moment - are the P waves themselves regular?',give:'Yes, the P waves are regular and marching.'},
+      {prompt:'On the conducted beats, is the PR constant or lengthening before the dropped beat?',
+        check:function(i){return/constant|same|fixed|no.*chang|not lengthen/.test(i.toLowerCase())?'y':/lengthen|progress|increas/.test(i.toLowerCase())?'p':'n'},
+        y:'Constant PR, then a sudden drop - that distinguishes it.',p:'Constant PR = Mobitz II; progressively lengthening = Mobitz I. Which is this?',
+        n:'Compare PR on the beats before the drop - do they lengthen, or stay the same?',give:'PR is constant, then a QRS suddenly drops.'},
+      {prompt:'Diagnosis and the management concern.',
+        check:function(i){var l=i.toLowerCase();return/mobitz.?(ii|2)/.test(l)&&/pac|ppm|pacemaker/.test(l)?'y':/mobitz.?(ii|2)|second.?degree/.test(l)?'p':'n'},
+        y:'Mobitz II - infranodal, unpredictable, high risk of complete block. This patient needs pacing.\n\n🎉 Sharp.',p:'Name the block, then say what it needs.',
+        n:'Constant PR + dropped beats + post-anterior-MI = Mobitz II → pacemaker.',give:'Mobitz II second-degree AV block - trend toward a pacemaker.'},
+    ],
+  },
+  {
+    title:'Case 19',difficulty:'medium',
+    dx:/lvh|left ventric.*hyper|left.*hypertrophy/i,dxLabel:'Left ventricular hypertrophy',
+    clinical:'62M • Long-standing hypertension • Routine ECG • Asymptomatic • HR 70',
+    params:mkP({
+      'V1':{s:[-1.4,.225,.013]},'V2':{s:[-1.5,.225,.013]},
+      'V5':{r:[1.4,.20,.015]},'V6':{r:[1.25,.20,.015]},'aVL':{r:[1.2,.20,.014]},
+      'I':{r:[.95,.20,.013]},
+    }),
+    explain:[
+      {leads:['V1','V2'],seg:'qrs',color:'#c62828',note:'Deep S waves in V1-V2.'},
+      {leads:['V5','V6'],seg:'qrs',color:'#c62828',note:'Tall R waves in V5-V6. S(V1) + R(V5/V6) > 35 mm meets Sokolow-Lyon voltage criteria for LVH.'},
+    ],
+    summary:'✅ **Case Complete: Left Ventricular Hypertrophy**\n\n• Deep S in V1-V2 + tall R in V5-V6 (Sokolow-Lyon > 35 mm)\n• Often with a lateral "strain" ST/T pattern\n• Common with long-standing hypertension / aortic stenosis\n\n💡 **Pearl:** Big left-sided voltages. LVH with strain can also make ST/T changes harder to read.',
+    steps:[
+      {prompt:'62-year-old hypertensive, asymptomatic. Look at the precordial voltages. What stands out?',
+        check:function(i){return/tall|deep|big|large|high volt|voltage/.test(i.toLowerCase())?'y':'n'},
+        y:'Big voltages - deep S laterally-right, tall R laterally-left.',n:'Compare the QRS heights to normal - are they unusually large?',give:'Strikingly tall/deep QRS voltages.'},
+      {prompt:'Which specific leads, and is there a criterion you can name?',
+        check:function(i){var l=i.toLowerCase();return/(v1|v2).*(v5|v6)|sokolow|35/.test(l)?'y':/v5|v6|v1|v2/.test(l)?'p':'n'},
+        y:'S in V1 + R in V5/V6 > 35 mm - Sokolow-Lyon.',p:'Name the leads: deep S where, tall R where?',
+        n:'Sokolow-Lyon: S(V1) + R(V5 or V6) > 35 mm.',give:'Deep S in V1-V2 plus tall R in V5-V6 (Sokolow-Lyon).'},
+      {prompt:'Diagnosis.',
+        check:function(i){return/lvh|left ventric|left.*hypertrophy/i.test(i.toLowerCase())?'y':/hypertrophy/.test(i.toLowerCase())?'p':'n'},
+        y:'Left ventricular hypertrophy - fits the hypertension history.\n\n🎉 Good.',p:'Which chamber is hypertrophied?',n:'Big LEFT-sided voltages = ___ ventricular hypertrophy.',give:'Left ventricular hypertrophy.'},
+    ],
+  },
+  {
+    title:'Case 20',difficulty:'medium',
+    dx:/rvh|right ventric.*hyper|right.*hypertrophy/i,dxLabel:'Right ventricular hypertrophy',
+    clinical:'48F • Progressive dyspnea • Known pulmonary hypertension • HR 84',
+    params:mkP({
+      'V1':{r:[1.05,.20,.010],s:[-.15,.225,.010],t:[-.14,.38,.035]},
+      'V2':{r:[.70,.20,.010],s:[-.35,.225,.010]},
+      'V6':{r:[.35,.20,.010],s:[-.70,.225,.013]},
+      'I':{r:[.20,.20,.010],s:[-.65,.24,.015]},'aVF':{r:[.95,.20,.012]},
+    }),
+    explain:[
+      {leads:['V1'],seg:'qrs',color:'#c62828',note:'Dominant R wave in V1 (R > S) - the right ventricle now generates rightward/anterior forces it normally does not.'},
+      {leads:['I'],seg:'qrs',color:'#1565c0',note:'Right axis deviation (negative lead I) with a deep S in V6 supports RVH. Fits the pulmonary hypertension.'},
+    ],
+    summary:'✅ **Case Complete: Right Ventricular Hypertrophy**\n\n• Dominant R in V1 (R > S), deep S in V6\n• Right axis deviation\n• Often a right "strain" pattern (TWI V1-V3)\n• Causes: pulmonary HTN, chronic lung disease, congenital\n\n💡 **Pearl:** A tall R in V1 is abnormal - think RVH, posterior MI, RBBB, or WPW.',
+    steps:[
+      {prompt:'48-year-old with pulmonary hypertension. Look at V1 - what is unusual about the QRS?',
+        check:function(i){var l=i.toLowerCase();return/tall r|dominant r|big r|r.?>.?s|r wave/.test(l)&&/v1/.test(l)?'y':/v1|tall|dominant/.test(l)?'p':'n'},
+        y:'Dominant R in V1 - abnormal for that lead.',n:'V1 normally has a small R and deep S. Here the R is dominant.',give:'A tall, dominant R wave in V1 (R > S).'},
+      {prompt:'Check the axis with I and aVF.',
+        check:function(i){return/right axis|rad/.test(i.toLowerCase())?'y':/axis/.test(i.toLowerCase())?'p':'n'},
+        y:'Right axis deviation - I negative, aVF positive.',n:'Lead I net negative + aVF positive = which axis?',give:'Right axis deviation.'},
+      {prompt:'Diagnosis.',
+        check:function(i){return/rvh|right ventric|right.*hypertrophy/i.test(i.toLowerCase())?'y':/hypertrophy/.test(i.toLowerCase())?'p':'n'},
+        y:'Right ventricular hypertrophy - consistent with her pulmonary hypertension.\n\n🎉 Well read.',p:'Which chamber?',n:'Tall R in V1 + RAD + pulmonary HTN = ___ ventricular hypertrophy.',give:'Right ventricular hypertrophy.'},
+    ],
+  },
+  {
+    title:'Case 21',difficulty:'medium',
+    dx:/long qt|prolonged qt|qtc|qt prolong/i,dxLabel:'Prolonged QT',
+    clinical:'34F • Syncope • On citalopram + ondansetron • K 3.2 • HR 68',
+    params:mkP({},{t:[.26,.60,.075]}),
+    explain:[
+      {leads:['V3','V4'],seg:'t',color:'#6a1b9a',note:'The T wave sits far from the QRS - the QT (and rate-corrected QTc) is prolonged. Here from QT-prolonging drugs plus a low potassium.'},
+    ],
+    summary:'✅ **Case Complete: Prolonged QT**\n\n• QT/QTc prolonged (normal QTc < 0.44 s men, < 0.46 s women)\n• Drug causes (SSRIs, antiemetics, antipsychotics, antiarrhythmics, antibiotics) + low K/Mg/Ca\n• Danger: torsades de pointes\n\n💡 **Pearl:** Stack QT-prolonging drugs on a low potassium and you build a torsades substrate. Fix the electrolytes and stop the offenders.',
+    steps:[
+      {prompt:'34-year-old, syncope, on citalopram and ondansetron, K 3.2. Look at the T waves - near the QRS, or far away?',
+        check:function(i){return/far|late|long|prolong|stretch|wide/.test(i.toLowerCase())?'y':'n'},
+        y:'Far from the QRS - repolarization is stretched out.',n:'Measure QRS-onset to T-end. Does it look long?',give:'The T wave is displaced late - a long QT.'},
+      {prompt:'What is the feared consequence, and what caused it here?',
+        check:function(i){var l=i.toLowerCase();return/torsade/.test(l)&&/(drug|citalopram|ondansetron|k|potassium|electrolyte)/.test(l)?'y':/torsade|drug|potassium|electrolyte/.test(l)?'p':'n'},
+        y:'Torsades - driven by the QT-prolonging drugs plus hypokalemia.',p:'The arrhythmia is torsades - now name the cause(s) here.',
+        n:'QT-prolonging drugs (citalopram, ondansetron) + low K = torsades risk.',give:'Torsades de pointes, from QT-prolonging drugs plus hypokalemia.'},
+      {prompt:'Diagnosis / finding.',
+        check:function(i){return/long qt|prolonged qt|qtc/i.test(i.toLowerCase())?'y':'n'},
+        y:'Prolonged QT. Stop the offending drugs, replace K and Mg, monitor.\n\n🎉 Good catch.',n:'Name the interval abnormality.',give:'Prolonged QT (QTc).'},
+    ],
+  },
+  {
+    title:'Case 22',difficulty:'medium',
+    dx:/pericarditis/i,dxLabel:'Pericarditis',
+    clinical:'28M • Sharp pleuritic chest pain, better leaning forward • Recent viral URTI • HR 92',
+    params:mkP({
+      'I':{stE:.11},'II':{stE:.13},'aVF':{stE:.09},
+      'V2':{stE:.13},'V3':{stE:.16},'V4':{stE:.15},'V5':{stE:.13},'V6':{stE:.10},
+      'aVR':{stD:-.10},
+    }),
+    explain:[
+      {leads:['I','II','V3','V4','V5','V6'],seg:'st',color:'#e65100',note:'ST elevation that is DIFFUSE - across multiple territories at once (limb + precordial) rather than one artery\'s leads.'},
+      {leads:['aVR'],seg:'st',color:'#1565c0',note:'No reciprocal depression (except the usual aVR). Diffuse concave elevation with PR depression and no reciprocal change points to pericarditis, not a STEMI.'},
+    ],
+    summary:'✅ **Case Complete: Pericarditis**\n\n• Diffuse, concave ST elevation across many territories\n• NO reciprocal ST depression (aside from aVR)\n• PR depression is characteristic\n• Pleuritic, positional pain; often post-viral\n\n💡 **Pearl:** STEMI is territorial *with* reciprocal change; pericarditis is diffuse *without* it.',
+    steps:[
+      {prompt:'28-year-old, sharp pleuritic pain better leaning forward, recent viral illness. Survey the ST segments - which leads are elevated?',
+        check:function(i){var l=i.toLowerCase();return/diffuse|widespread|many|multiple|most|everywhere|global/.test(l)?'y':/elevat/.test(l)?'p':'n'},
+        y:'Diffuse - many territories at once, not one artery.',p:'How many territories are elevated - one, or many?',
+        n:'Look everywhere - is the elevation confined to one territory or spread across several?',give:'Diffuse ST elevation across limb and precordial leads.'},
+      {prompt:'Now the key discriminator: is there reciprocal ST depression?',
+        check:function(i){var l=i.toLowerCase();return/no reciproc|none|absent|no depress/.test(l)?'y':/reciproc|depress/.test(l)?'p':'n'},
+        y:'No reciprocal depression - that separates it from STEMI.',p:'Is there depression mirroring the elevation (as in STEMI)?',
+        n:'STEMI has reciprocal depression; this does not. Check for it.',give:'No reciprocal depression (aside from aVR).'},
+      {prompt:'Diagnosis.',
+        check:function(i){return/pericarditis/i.test(i.toLowerCase())?'y':'n'},
+        y:'Pericarditis - diffuse concave elevation, PR depression, no reciprocal change, and a textbook history.\n\n🎉 Nailed it.',n:'Diffuse STE + PR depression + no reciprocal change + pleuritic positional pain = ?',give:'Acute pericarditis.'},
+    ],
+  },
+  {
+    title:'Case 23',difficulty:'medium',
+    dx:/anterolateral|(anterior.{0,15}lateral)|(lateral.{0,15}anterior)/i,dxLabel:'Anterolateral STEMI',
+    clinical:'66M • Crushing chest pain × 30 min • Diaphoretic • BP 130/80 • Smoker, diabetic',
+    params:mkP({
+      'V3':{stE:.30,t:[.55,.36,.05]},'V4':{stE:.32,t:[.55,.36,.05]},'V5':{stE:.26},'V6':{stE:.20},
+      'I':{stE:.16},'aVL':{stE:.18},
+      'II':{stD:-.08},'III':{stD:-.11},'aVF':{stD:-.08},
+    }),
+    explain:[
+      {leads:['V3','V4','V5','V6'],seg:'st',color:'#e65100',note:'ST elevation across the anterior AND lateral precordial leads (V3-V6).'},
+      {leads:['I','aVL'],seg:'st',color:'#e65100',note:'Elevation in the high-lateral leads I and aVL too - an anterolateral STEMI, typically a proximal LAD (± diagonal).'},
+      {leads:['III','aVF'],seg:'st',color:'#1565c0',note:'Reciprocal inferior depression confirms it.'},
+    ],
+    summary:'✅ **Case Complete: Anterolateral STEMI**\n\n• ST elevation V3-V6 plus I and aVL\n• Reciprocal inferior depression (III, aVF)\n• Culprit: proximal LAD (± diagonal) - large territory\n• Action: cath lab NOW\n\n💡 **Pearl:** When anterior elevation extends into I/aVL and V5-V6, call it anterolateral - it is a big infarct.',
+    steps:[
+      {prompt:'66-year-old, crushing chest pain, diaphoretic. ST survey - which leads are elevated?',
+        check:function(i){var l=i.toLowerCase();return/elevat/.test(l)&&/(v3|v4|v5|v6|i\b|avl|anterolateral|anterior|lateral)/.test(l)?'y':/elevat/.test(l)?'p':'n'},
+        y:'Elevation across the anterior and lateral leads.',p:'Which leads specifically show elevation?',
+        n:'Check V3-V6 and the high-lateral leads I and aVL.',give:'ST elevation in V3-V6 and I, aVL.'},
+      {prompt:'Name the territory (it spans two).',
+        check:function(i){var l=i.toLowerCase();return/anterolateral|(anterior.*lateral)|(lateral.*anterior)/.test(l)?'y':/anterior|lateral/.test(l)?'p':'n'},
+        y:'Anterolateral - anterior (V3-V4) plus lateral (V5-V6, I, aVL).',p:'It covers anterior AND lateral - combine them into one word.',
+        n:'V3-V4 anterior + V5-V6/I/aVL lateral = ___lateral.',give:'Anterolateral territory.'},
+      {prompt:'Diagnosis, likely artery, and disposition.',
+        check:function(i){var l=i.toLowerCase();return(/anterolateral|anterior.*lateral/.test(l))&&/(lad|cath|pci)/.test(l)?'y':/anterolateral|stemi|lad|cath/.test(l)?'p':'n'},
+        y:'Anterolateral STEMI, proximal LAD, cath lab now. Large territory at risk.\n\n🎉 Excellent.',p:'Diagnosis + artery + where they go.',
+        n:'Anterolateral STEMI, usually proximal LAD - activate the cath lab.',give:'Anterolateral STEMI - proximal LAD - cath lab immediately.'},
+    ],
+  },
 ];
 
 // ================================================================
@@ -805,15 +1009,22 @@ function genWave(params,lead,dur){
       var bD=beats[bi+1]-beats[bi];
       ct=((t-beats[bi])/bD)*CYC;
     }else{ct=t%(p.cyc||CYC);}
+    // dropEvery: suppress the QRS+T on every Nth beat (P marches on) - Mobitz II
+    var cyi=Math.floor(t/(p.cyc||CYC));
+    var dropped=p.dropEvery&&((cyi+1)%p.dropEvery===0);
     var v=0;
     if(!p.noP){var ctp=p.pCyc?(t%p.pCyc):ct;v+=G(ctp,p.p[0],p.p[1],p.p[2]);}
-    v+=Tri(ct,p.q[0],p.q[1],p.q[2]);
-    v+=Tri(ct,p.r[0],p.r[1],p.r[2]);
-    v+=Tri(ct,p.s[0],p.s[1],p.s[2]);
-    if(p.rPrime)v+=Tri(ct,p.rPrime[0],p.rPrime[1],p.rPrime[2]);
-    if(p.stE){var a1=0.24,b1=0.33;if(ct>=a1&&ct<=b1)v+=p.stE*Math.sin(Math.PI*(ct-a1)/(b1-a1));}
-    if(p.stD){var a2=0.24,b2=0.33;if(ct>=a2&&ct<=b2)v+=p.stD*Math.sin(Math.PI*(ct-a2)/(b2-a2));}
-    v+=G(ct,p.t[0],p.t[1],p.t[2]);
+    if(!dropped){
+      v+=Tri(ct,p.q[0],p.q[1],p.q[2]);
+      v+=Tri(ct,p.r[0],p.r[1],p.r[2]);
+      v+=Tri(ct,p.s[0],p.s[1],p.s[2]);
+      if(p.rPrime)v+=Tri(ct,p.rPrime[0],p.rPrime[1],p.rPrime[2]);
+      if(p.stE){var a1=0.24,b1=0.33;if(ct>=a1&&ct<=b1)v+=p.stE*Math.sin(Math.PI*(ct-a1)/(b1-a1));}
+      if(p.stD){var a2=0.24,b2=0.33;if(ct>=a2&&ct<=b2)v+=p.stD*Math.sin(Math.PI*(ct-a2)/(b2-a2));}
+      v+=G(ct,p.t[0],p.t[1],p.t[2]);
+    }
+    // flutter: continuous sawtooth F waves (~300/min) on the baseline
+    if(p.flutter){var ff=p.flutter===true?4.8:p.flutter;var ph=(t*ff)%1;v+=p.flAmp!=null?p.flAmp*(0.5-ph):0.16*(0.5-ph);}
     if(p.fib){v+=0.03*Math.sin(t*2*Math.PI*6.7)+0.02*Math.sin(t*2*Math.PI*8.3)+0.015*Math.sin(t*2*Math.PI*11.1);}
     v+=(sr()-0.5)*(p.noise||0.007);
     pts.push([t,v]);
