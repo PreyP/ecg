@@ -937,6 +937,11 @@ function EKGViewer(props) {
   var _x7=useState(false);var examDone=_x7[0],setExamDone=_x7[1];
   var _x8=useState(function(){try{return JSON.parse(localStorage.getItem('clinai_ekg_missed'))||[];}catch(e){return[];}});
   var missed=_x8[0],setMissed=_x8[1];
+  // Test configuration (chosen on the config screen before the drill starts)
+  var _xc=useState(false);var examStarted=_xc[0],setExamStarted=_xc[1];
+  var _xd=useState('mixed');var examDiff=_xd[0],setExamDiff=_xd[1];
+  var _xl=useState(5);var examLen=_xl[0],setExamLen=_xl[1];
+  var _xt=useState(90);var examSecsPer=_xt[0],setExamSecsPer=_xt[1];
 
   var svgRef=useRef(null);
   var rEndRef=useRef(null);
@@ -956,17 +961,22 @@ function EKGViewer(props) {
 
   var saveMissed=function(arr){try{localStorage.setItem('clinai_ekg_missed',JSON.stringify(arr));}catch(e){}};
 
-  var startExam=useCallback(function(){
-    var idxs=CASES.map(function(_,i){return i;});
-    for(var i=idxs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=idxs[i];idxs[i]=idxs[j];idxs[j]=tmp;}
-    setExamOrder(idxs.slice(0,5));
-    setExamIdx(0);setExamSecs(90);setExamInput('');setExamFeedback(null);setExamAnswers([]);setExamDone(false);
+  // Build a filtered, shuffled pool per the chosen difficulty and length,
+  // then start the drill. secsPer = per-question time (0 = untimed).
+  var startExam=useCallback(function(diff,len,secsPer){
+    var pool=CASES.map(function(_,i){return i;});
+    if(diff&&diff!=='mixed')pool=pool.filter(function(i){return CASES[i].difficulty===diff;});
+    for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;}
+    var n=(len==='all')?pool.length:Math.min(len,pool.length);
+    setExamOrder(pool.slice(0,n));
+    setExamIdx(0);setExamSecs(secsPer||0);setExamInput('');setExamFeedback(null);setExamAnswers([]);setExamDone(false);
+    setExamStarted(true);
   },[]);
 
   var examAdvance=function(prevIdx){
     setExamFeedback(null);setExamInput('');
-    if(prevIdx+1>=5){setExamDone(true);}
-    else{setExamIdx(prevIdx+1);setExamSecs(90);}
+    if(prevIdx+1>=examOrder.length){setExamDone(true);}
+    else{setExamIdx(prevIdx+1);setExamSecs(examSecsPer||0);}
   };
 
   var submitExam=function(inputText){
@@ -987,15 +997,15 @@ function EKGViewer(props) {
     setTimeout(function(){examAdvance(atIdx);},1600);
   };
 
-  // Exam countdown
+  // Exam countdown (skipped entirely when untimed, examSecsPer === 0)
   useEffect(function(){
-    if(mode!=='exam'||examDone||examFeedback||!examOrder.length)return;
+    if(mode!=='exam'||!examStarted||examDone||examFeedback||!examOrder.length||!examSecsPer)return;
     var t=setInterval(function(){setExamSecs(function(sec){return sec-1;});},1000);
     return function(){clearInterval(t);};
-  },[mode,examDone,examFeedback,examIdx,examOrder.length]);
+  },[mode,examStarted,examDone,examFeedback,examIdx,examOrder.length,examSecsPer]);
 
   useEffect(function(){
-    if(mode==='exam'&&examSecs<=0&&!examFeedback&&!examDone&&examOrder.length){submitExam(null);}
+    if(mode==='exam'&&examStarted&&examSecsPer&&examSecs<=0&&!examFeedback&&!examDone&&examOrder.length){submitExam(null);}
   },[examSecs]);
 
   // Persist exam results for the cross-module progress dashboard
@@ -1058,8 +1068,9 @@ function EKGViewer(props) {
   var switchMode=useCallback(function(m){
     setMode(m);setCalPts([]);setTool('pointer');setHover(null);
     if(m==='practice'){setShowAnn(false);setShowComp(false);}
-    if(m==='exam'){setShowAnn(false);setShowComp(false);startExam();}
-  },[startExam]);
+    // Entering Test shows the config screen; the drill starts on "Begin test".
+    if(m==='exam'){setShowAnn(false);setShowComp(false);setExamStarted(false);setExamDone(false);setExamOrder([]);}
+  },[]);
 
   var onSVGClick=useCallback(function(e){
     if(tool!=='caliper')return;
@@ -1403,27 +1414,70 @@ function EKGViewer(props) {
           <div style={ST.reader}>
             <div style={Object.assign({},ST.rHead,{background:'linear-gradient(135deg,#e65100,#ef6c00,#f57c00)'})}>
               <div>
-                <div style={ST.rHeadTitle}>&#9201; EXAM</div>
-                <div style={ST.rHeadSub}>Timed diagnosis drill &bull; 5 cases</div>
+                <div style={ST.rHeadTitle}>&#9201; TEST</div>
+                <div style={ST.rHeadSub}>Diagnosis drill</div>
               </div>
-              <div style={ST.rProgress}>{examDone?'Complete':'Q '+(examIdx+1)+'/5'}</div>
+              <div style={ST.rProgress}>{!examStarted?'Setup':examDone?'Complete':'Q '+(examIdx+1)+'/'+examOrder.length}</div>
             </div>
 
-            {!examDone&&examOrder.length>0&&(
-              <div style={{flex:1,display:'flex',flexDirection:'column',minHeight:0}}>
-                <div style={{padding:'10px 16px',background:'#fff',borderBottom:'1px solid #eee',display:'flex',justifyContent:'space-between',alignItems:'center',flexShrink:0}}>
-                  <span style={{fontSize:12,color:'#666',fontWeight:600}}>Time remaining</span>
-                  <span style={{fontFamily:'monospace',fontSize:18,fontWeight:700,color:examSecs<=15?'#c62828':'#24292f'}}>
-                    {Math.floor(Math.max(examSecs,0)/60)}:{String(Math.max(examSecs,0)%60).padStart(2,'0')}
-                  </span>
+            {/* CONFIG SCREEN */}
+            {!examStarted&&(function(){
+              var counts={easy:0,medium:0,hard:0};CASES.forEach(function(c){counts[c.difficulty]=(counts[c.difficulty]||0)+1;});
+              var pool=examDiff==='mixed'?CASES.length:(counts[examDiff]||0);
+              var lenOptions=[3,5,10,'all'];
+              var diffOptions=[['mixed','Mixed',CASES.length],['easy','Easy',counts.easy],['medium','Medium',counts.medium],['hard','Hard',counts.hard]];
+              var timeOptions=[[60,'60s'],[90,'90s'],[120,'120s'],[0,'Untimed']];
+              var Btn=function(active,label,sub,onClick,key){return(
+                <button key={key} onClick={onClick} style={{padding:'9px 10px',borderRadius:9,border:'1.5px solid '+(active?'#ef6c00':'#e0e0e0'),background:active?'#fff3e0':'#fff',color:active?'#e65100':'#444',cursor:'pointer',fontSize:12.5,fontWeight:active?700:500,textAlign:'center',flex:'1 1 auto',minWidth:64}}>
+                  {label}{sub!=null&&<span style={{display:'block',fontSize:10,fontWeight:500,color:'#999',marginTop:1}}>{sub}</span>}
+                </button>);};
+              return(
+                <div style={{flex:1,overflowY:'auto',padding:16,display:'flex',flexDirection:'column',gap:16,minHeight:0}}>
+                  <p style={{fontSize:13,color:'#57606a',lineHeight:1.55,margin:0}}>Build your own drill. Read each 12-lead and type the diagnosis. Missed cases get flagged for review in the Cases tab.</p>
+                  <div>
+                    <div style={{fontSize:11,fontWeight:700,color:'#8b949e',textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:7}}>Difficulty</div>
+                    <div style={{display:'flex',flexWrap:'wrap',gap:6}}>
+                      {diffOptions.map(function(o){return Btn(examDiff===o[0],o[1],o[2]+' case'+(o[2]===1?'':'s'),function(){setExamDiff(o[0]);if(examLen!=='all'&&examLen>((o[0]==='mixed')?CASES.length:(counts[o[0]]||0)))setExamLen('all');},o[0]);})}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{fontSize:11,fontWeight:700,color:'#8b949e',textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:7}}>Number of questions <span style={{color:'#bbb',fontWeight:500}}>({pool} available)</span></div>
+                    <div style={{display:'flex',flexWrap:'wrap',gap:6}}>
+                      {lenOptions.map(function(o){var disabled=(o!=='all'&&o>pool);return(
+                        <button key={o} disabled={disabled} onClick={function(){setExamLen(o);}} style={{padding:'9px 10px',borderRadius:9,border:'1.5px solid '+(examLen===o?'#ef6c00':'#e0e0e0'),background:examLen===o?'#fff3e0':'#fff',color:disabled?'#ccc':(examLen===o?'#e65100':'#444'),cursor:disabled?'default':'pointer',fontSize:12.5,fontWeight:examLen===o?700:500,flex:'1 1 auto',minWidth:52}}>{o==='all'?'All '+pool:o}</button>);})}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{fontSize:11,fontWeight:700,color:'#8b949e',textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:7}}>Time per question</div>
+                    <div style={{display:'flex',flexWrap:'wrap',gap:6}}>
+                      {timeOptions.map(function(o){return Btn(examSecsPer===o[0],o[1],null,function(){setExamSecsPer(o[0]);},o[0]);})}
+                    </div>
+                  </div>
+                  <button onClick={function(){startExam(examDiff,examLen,examSecsPer);}}
+                    style={{marginTop:4,padding:'13px 0',border:'none',borderRadius:10,background:'#ef6c00',color:'#fff',fontWeight:700,cursor:'pointer',fontSize:14}}>
+                    Begin test &rarr;
+                  </button>
                 </div>
+              );
+            })()}
+
+            {examStarted&&!examDone&&examOrder.length>0&&(
+              <div style={{flex:1,display:'flex',flexDirection:'column',minHeight:0}}>
+                {examSecsPer>0&&(
+                  <div style={{padding:'10px 16px',background:'#fff',borderBottom:'1px solid #eee',display:'flex',justifyContent:'space-between',alignItems:'center',flexShrink:0}}>
+                    <span style={{fontSize:12,color:'#666',fontWeight:600}}>Time remaining</span>
+                    <span style={{fontFamily:'monospace',fontSize:18,fontWeight:700,color:examSecs<=15?'#c62828':'#24292f'}}>
+                      {Math.floor(Math.max(examSecs,0)/60)}:{String(Math.max(examSecs,0)%60).padStart(2,'0')}
+                    </span>
+                  </div>
+                )}
                 <div style={ST.clinical}>
                   <div style={ST.clinLabel}>&#128203; Clinical Context</div>
                   <div style={ST.clinText}>{CASES[examOrder[examIdx]].clinical}</div>
                 </div>
                 <div style={{flex:1,padding:16,display:'flex',flexDirection:'column',gap:12,overflowY:'auto',minHeight:0}}>
                   <p style={{fontSize:13,color:'#57606a',lineHeight:1.6,margin:0}}>
-                    Read the 12-lead and type the single most likely diagnosis. Calipers allowed. 90 seconds per case &mdash; missed cases are flagged for review in Practice mode.
+                    Read the 12-lead and type the single most likely diagnosis. Calipers allowed. {examSecsPer>0?examSecsPer+' seconds per case':'Untimed'} &mdash; missed cases are flagged for review in the Cases tab.
                   </p>
                   {examFeedback&&(
                     <div style={{padding:'12px 14px',borderRadius:10,background:examFeedback.ok?'#e8f5e9':'#ffebee',border:'1px solid '+(examFeedback.ok?'#a5d6a7':'#ef9a9a')}}>
@@ -1452,9 +1506,9 @@ function EKGViewer(props) {
               <div style={{flex:1,overflowY:'auto',padding:16,display:'flex',flexDirection:'column',gap:12}}>
                 <div style={{textAlign:'center',padding:'10px 0 2px'}}>
                   <div style={{fontSize:40,fontWeight:800,color:'#24292f',lineHeight:1}}>
-                    {examAnswers.filter(function(a){return a.ok;}).length}<span style={{fontSize:20,color:'#8b949e',fontWeight:600}}>/5</span>
+                    {examAnswers.filter(function(a){return a.ok;}).length}<span style={{fontSize:20,color:'#8b949e',fontWeight:600}}>/{examAnswers.length}</span>
                   </div>
-                  <div style={{fontSize:12,color:'#57606a',marginTop:4}}>Exam complete</div>
+                  <div style={{fontSize:12,color:'#57606a',marginTop:4}}>Test complete &bull; {examDiff==='mixed'?'mixed':examDiff} difficulty</div>
                 </div>
                 {examAnswers.map(function(a,i){return(
                   <div key={i} style={{display:'flex',alignItems:'center',gap:10,padding:'9px 12px',borderRadius:9,background:'#fff',border:'1px solid #e5e7eb'}}>
@@ -1465,9 +1519,9 @@ function EKGViewer(props) {
                     </div>
                   </div>
                 );})}
-                <button onClick={startExam}
+                <button onClick={function(){setExamStarted(false);setExamDone(false);}}
                   style={{padding:'11px 0',border:'none',borderRadius:10,background:'#ef6c00',color:'#fff',fontWeight:700,cursor:'pointer',fontSize:13}}>
-                  &#8635; New exam
+                  &#8635; New test
                 </button>
                 {missed.length>0&&(
                   <button onClick={function(){var first=missed[0];switchMode('practice');setCIdx(first);}}
