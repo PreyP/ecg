@@ -905,7 +905,8 @@ var ST={
 // ================================================================
 // MAIN COMPONENT
 // ================================================================
-function EKGViewer() {
+function EKGViewer(props) {
+  var onHome=(props&&props.onHome)||null;
   var _s1=useState('teaching');var mode=_s1[0],setMode=_s1[1];
   var _s2=useState(1);var zoom=_s2[0],setZoom=_s2[1];
   var _s3=useState('pointer');var tool=_s3[0],setTool=_s3[1];
@@ -1227,30 +1228,36 @@ function EKGViewer() {
       {/* HEADER */}
       <div style={ST.header}>
         <div style={ST.hLeft}>
+          {onHome&&(
+            <button onClick={onHome} title="Back to home"
+              style={{background:'rgba(255,255,255,0.1)',border:'none',color:'#fff',borderRadius:8,padding:'8px 12px',cursor:'pointer',fontSize:13,fontWeight:600,marginRight:4}}>
+              &#8592; Home
+            </button>
+          )}
           <div style={ST.hIcon}>&#9889;</div>
           <div>
-            <div style={ST.hTitle}>Interactive EKG Viewer</div>
-            <div style={ST.hSub}>AI-Powered Learning Module</div>
+            <div style={ST.hTitle}>Practice ECGs</div>
+            <div style={ST.hSub}>Intro reference, guided cases, and timed test</div>
           </div>
         </div>
         <div style={ST.modeToggle}>
           <button onClick={function(){switchMode('teaching');}}
             style={Object.assign({},ST.modeBtn,mode==='teaching'?ST.modeBtnActive:{})}>
-            &#128218; Teaching
+            &#128218; Intro ECG
           </button>
           <button onClick={function(){switchMode('practice');}}
             style={Object.assign({},ST.modeBtn,mode==='practice'?ST.modeBtnActiveR:{})}>
-            &#127947; Practice
+            &#127947; Cases
           </button>
           <button onClick={function(){switchMode('exam');}}
             style={Object.assign({},ST.modeBtn,mode==='exam'?{background:'#ef6c00',color:'#fff',boxShadow:'0 2px 8px rgba(239,108,0,0.4)'}:{})}>
-            &#9201; Exam
+            &#9201; Test
           </button>
         </div>
         <div style={ST.hRight}>
-          <div style={Object.assign({},ST.badge,mode==='exam'?{background:'rgba(239,108,0,0.15)',color:'#ef6c00'}:{})}>{mode==='teaching'?'TEACHING MODE':mode==='practice'?'PRACTICE MODE':'EXAM MODE'}</div>
+          <div style={Object.assign({},ST.badge,mode==='exam'?{background:'rgba(239,108,0,0.15)',color:'#ef6c00'}:{})}>{mode==='teaching'?'INTRO ECG':mode==='practice'?'CASES':'TEST MODE'}</div>
           <div style={ST.hInfo}>
-            {mode==='teaching'?'Anterior STEMI \u2022 62yo Male \u2022 75 bpm':mode==='exam'?'Question '+Math.min(examIdx+1,5)+' of 5 \u2022 Diagnosis drill':CASES[cIdx].title+' \u2022 '+CASES[cIdx].clinical.split('\u2022')[0].trim()}
+            {mode==='teaching'?'Anterior STEMI \u2022 62yo Male \u2022 75 bpm':mode==='exam'?'Timed diagnosis drill':CASES[cIdx].title+' \u2022 '+CASES[cIdx].clinical.split('\u2022')[0].trim()}
           </div>
         </div>
       </div>
@@ -1526,5 +1533,13 @@ function EKGViewer() {
   );
 }
 
-// Expose globally - same pattern as your other modules
-Object.assign(window, { EKGViewer });
+// Expose globally - same pattern as your other modules.
+// The waveform core is also exposed so the Learn module (Learn.jsx) can
+// render the same synthesized ECGs without duplicating the generator.
+Object.assign(window, {
+  EKGViewer, CASES,
+  ECG_CORE: {
+    NRM, mkP, genWave, toPath, SEGS, LEADS, GRID_L,
+    SM, LG, PX_S, PX_MV, CYC, CDUR, CW, CH, ML, MT, COLS, ROWS, VBW, VBH,
+  },
+});
