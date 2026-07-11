@@ -3,25 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ECG Trainer — Queen's University</title>
+  <title>ECG Trainer</title>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
-      background: #eef1f4;
-      color: #1a1a1a;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      padding: 24px 16px;
+    :root {
+      --paper:      #f3eee2;
+      --paper-2:    #ece5d5;
+      --surface:    #fbf8f1;
+      --surface-2:  #f7f2e7;
+      --ink:        #2c2a24;
+      --ink-soft:   #6d675a;
+      --ink-faint:  #9c9484;
+      --line:       #e2dac8;
+      --line-soft:  #ebe4d5;
+      --green:      #5c7150;
+      --green-deep: #435239;
+      --green-soft: #e7ecdd;
+      --green-mid:  #8a9c7a;
+      --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, system-ui, sans-serif;
     }
 
-    #root { max-width: 1500px; margin: 0 auto; }
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    #root { min-height: 100vh; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #c8ccd2; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: #d8cfba; border-radius: 4px; }
+    ::selection { background: var(--green-soft); }
   </style>
 
   <!-- Vendored locally (no CDN) so this runs on restricted/internal networks. -->
