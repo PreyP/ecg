@@ -560,6 +560,7 @@ function LearnModule(props) {
   var lessons = useMemo(buildLessons, []);
   var _i = useState(0); var idx = _i[0], setIdx = _i[1];
   var lesson = lessons[idx];
+  var _os = useState(lessons[0].sec); var openSec = _os[0], setOpenSec = _os[1];
 
   var sections = [];
   lessons.forEach(function (l, i) {
@@ -570,7 +571,10 @@ function LearnModule(props) {
 
   var atEnd = idx >= lessons.length - 1, atStart = idx <= 0;
   var progress = (idx + 1) / lessons.length;
-  useEffect(function () { window.scrollTo(0, 0); }, [idx]);
+  // Scroll only the lesson column back to the top; keep the sticky sidebar in place.
+  useEffect(function () { var el = document.getElementById('learn-content'); if (el) el.scrollIntoView({ block: 'start', behavior: 'auto' }); }, [idx]);
+  // Keep the section containing the current lesson expanded as you page through.
+  useEffect(function () { setOpenSec(lessons[idx].sec); }, [idx]);
 
   var renderBody = function (blocks) {
     return blocks.map(function (blk, i) {
@@ -599,25 +603,40 @@ function LearnModule(props) {
           <div style={{ height: '100%', width: (progress * 100) + '%', background: 'var(--green)', borderRadius: 3, transition: 'width 0.4s' }} />
         </div>
 
+        <style>{'@media (max-width:760px){.learn-nav{position:static !important;max-height:none !important;overflow:visible !important;}}'}</style>
         <div style={{ display: 'flex', gap: 18, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-          <div style={{ flex: '0 0 230px', minWidth: 200, maxWidth: '100%' }}>
+          <nav className="learn-nav" style={{ flex: '0 0 250px', minWidth: 210, maxWidth: '100%', position: 'sticky', top: 16, maxHeight: 'calc(100vh - 32px)', overflowY: 'auto', alignSelf: 'flex-start', background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 10, padding: 8 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.8px', textTransform: 'uppercase', color: 'var(--ink-faint)', padding: '6px 8px 8px' }}>Jump to a topic</div>
             {sections.map(function (sec) {
+              var open = openSec === sec.name;
+              var hasActive = sec.items.some(function (it) { return it.i === idx; });
               return (
-                <div key={sec.name} style={{ marginBottom: 14 }}>
-                  <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.7px', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 6, paddingLeft: 4 }}>{sec.name}</div>
-                  {sec.items.map(function (it) {
-                    var active = it.i === idx;
-                    return <button key={it.i} onClick={function () { setIdx(it.i); }}
-                      style={{ display: 'block', width: '100%', textAlign: 'left', padding: '7px 11px', marginBottom: 2, borderRadius: 5, border: 'none', cursor: 'pointer', fontSize: 12.5, lineHeight: 1.35, fontWeight: active ? 700 : 400, background: active ? 'var(--green-soft)' : 'transparent', color: active ? 'var(--green-deep)' : 'var(--ink-soft)' }}>
-                      {it.title}
-                    </button>;
-                  })}
+                <div key={sec.name} style={{ marginBottom: 3 }}>
+                  <button onClick={function () { setOpenSec(open ? null : sec.name); }}
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, width: '100%', textAlign: 'left', padding: '8px 10px', borderRadius: 7, border: 'none', cursor: 'pointer', fontSize: 12.5, fontWeight: 700, letterSpacing: '0.2px', background: hasActive ? 'var(--green-soft)' : 'transparent', color: hasActive ? 'var(--green-deep)' : 'var(--ink)' }}>
+                    <span>{sec.name}</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, flexShrink: 0 }}>
+                      <span style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--ink-faint)' }}>{sec.items.length}</span>
+                      <span style={{ fontSize: 10, color: 'var(--ink-faint)', transform: open ? 'rotate(90deg)' : 'none', transition: 'transform 0.18s' }}>&#9656;</span>
+                    </span>
+                  </button>
+                  {open && (
+                    <div style={{ padding: '2px 0 6px' }}>
+                      {sec.items.map(function (it) {
+                        var active = it.i === idx;
+                        return <button key={it.i} onClick={function () { setIdx(it.i); }}
+                          style={{ display: 'block', width: '100%', textAlign: 'left', padding: '7px 10px 7px 20px', marginBottom: 1, borderRadius: 6, border: 'none', cursor: 'pointer', fontSize: 12, lineHeight: 1.35, fontWeight: active ? 700 : 400, background: active ? 'var(--green-soft)' : 'transparent', color: active ? 'var(--green-deep)' : 'var(--ink-soft)' }}>
+                          {it.title}
+                        </button>;
+                      })}
+                    </div>
+                  )}
                 </div>
               );
             })}
-          </div>
+          </nav>
 
-          <div style={{ flex: '1 1 460px', minWidth: 0 }}>
+          <div id="learn-content" style={{ flex: '1 1 460px', minWidth: 0, scrollMarginTop: 16 }}>
             <div style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 8, padding: 'clamp(20px, 4vw, 34px)' }}>
               <div style={UI.eyebrow}>{lesson.sec}</div>
               <div style={UI.h2}>{lesson.title}</div>

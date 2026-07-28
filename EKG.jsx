@@ -77,7 +77,7 @@ var CASES=[
     dxLabel:'Inferior STEMI',
     clinical:'68F \u2022 Crushing substernal chest pain \u2192 jaw \u2022 Diaphoretic \u2022 BP 95/60',
     params:P1,
-    summary:'\u2705 **Case Complete: Acute Inferior STEMI**\n\n\u2022 Rate: ~75 bpm, NSR\n\u2022 Axis: Normal\n\u2022 ST elevation: II, III, aVF\n\u2022 Reciprocal depression: I, aVL\n\u2022 Culprit: RCA\n\u2022 Action: Cath lab NOW\n\n\ud83d\udca1 **Pearl:** Reciprocal changes distinguish STEMI from pericarditis (diffuse elevation, NO reciprocal changes).',
+    summary:'**Case Complete: Acute Inferior STEMI**\n\n\u2022 Rate: ~75 bpm, NSR\n\u2022 Axis: Normal\n\u2022 ST elevation: II, III, aVF\n\u2022 Reciprocal depression: I, aVL\n\u2022 Culprit: RCA\n\u2022 Action: Cath lab NOW\n\n**Pearl:** Reciprocal changes distinguish STEMI from pericarditis (diffuse elevation, NO reciprocal changes).',
     steps:[
       {prompt:'New patient. 68-year-old woman - crushing chest pain, jaw radiation, diaphoretic, pressure 95/60. EKG is up.\n\nRate and rhythm. Go.',
         check:function(i){var l=i.toLowerCase();var rt=/7[0-9]|80|seventy/.test(l);var rh=/sinus|regular|nsr|normal/.test(l);return rt&&rh?'y':rt||rh?'p':'n'},
@@ -105,7 +105,7 @@ var CASES=[
         give:'Inferior STEMI.'},
       {prompt:'Last question. What artery, and what are you doing right now?',
         check:function(i){var l=i.toLowerCase();var a=/rca|right coronary/.test(l);var c=/cath|pci|intervent|stent/.test(l);return a&&c?'y':a||c?'p':'n'},
-        y:'RCA. Cath lab. Now. Time is muscle.\n\n\ud83c\udf89 Excellent work on this case.',p:'I need both - which artery AND what\'s the emergent intervention?',
+        y:'RCA. Cath lab. Now. Time is muscle.\n\nExcellent work on this case.',p:'I need both - which artery AND what\'s the emergent intervention?',
         n:'What artery feeds the inferior wall? And this patient needs an emergent procedure.',
         give:'Right coronary artery. Activate the cath lab immediately.'},
     ],
@@ -117,7 +117,7 @@ var CASES=[
     dxLabel:'AFib with RVR',
     clinical:'72M \u2022 Palpitations \u00d7 3 hours \u2022 Heart jumping around \u2022 PMH: HTN \u2022 BP 138/85',
     params:P2,
-    summary:'\u2705 **Case Complete: AFib with RVR**\n\n\u2022 Rhythm: Irregularly irregular, no P waves\n\u2022 Rate: ~130-140 bpm\n\u2022 QRS: Narrow (supraventricular)\n\u2022 Dx: Atrial fibrillation with rapid ventricular response\n\u2022 Rx: IV rate control (diltiazem/metoprolol)\n\n\ud83d\udca1 **Pearl:** Irregularly irregular = AFib until proven otherwise.',
+    summary:'**Case Complete: AFib with RVR**\n\n\u2022 Rhythm: Irregularly irregular, no P waves\n\u2022 Rate: ~130-140 bpm\n\u2022 QRS: Narrow (supraventricular)\n\u2022 Dx: Atrial fibrillation with rapid ventricular response\n\u2022 Rx: IV rate control (diltiazem/metoprolol)\n\n**Pearl:** Irregularly irregular = AFib until proven otherwise.',
     steps:[
       {prompt:'Next. 72-year-old man - palpitations for 3 hours, says his heart is jumping around. Hypertension history. BP 138/85.\n\nFirst impression. What jumps out?',
         check:function(i){return/irreg|afib|a.?fib|fibrillat|no p/.test(i.toLowerCase())?'y':/fast|rapid|tach/.test(i.toLowerCase())?'p':'n'},
@@ -145,7 +145,7 @@ var CASES=[
         give:'AFib with RVR - rapid ventricular response.'},
       {prompt:'Management. What are you ordering?',
         check:function(i){return/rate.?control|metoprolol|diltiazem|beta.?block|calcium.?ch|cardizem|lopressor/.test(i.toLowerCase())?'y':/slow|control|iv/.test(i.toLowerCase())?'p':'n'},
-        y:'Rate control - IV diltiazem or metoprolol. Get it under 110.\n\n\ud83c\udf89 Well done.',p:'Right idea. Give me a specific drug.',
+        y:'Rate control - IV diltiazem or metoprolol. Get it under 110.\n\nWell done.',p:'Right idea. Give me a specific drug.',
         n:'First priority in AFib with RVR - rate control or rhythm control? Which drug?',
         give:'Rate control. IV diltiazem or metoprolol.'},
     ],
@@ -157,7 +157,7 @@ var CASES=[
     dxLabel:'RBBB',
     clinical:'55M \u2022 Pre-operative EKG \u2022 Asymptomatic \u2022 No cardiac history \u2022 Routine surgery',
     params:P3,
-    summary:'\u2705 **Case Complete: Right Bundle Branch Block**\n\n\u2022 Rate: ~75, NSR\n\u2022 QRS: Wide (>120ms)\n\u2022 V1: rsR\' pattern\n\u2022 I, V5, V6: Wide slurred S waves\n\u2022 Dx: RBBB\n\u2022 Clinical: Can be normal in isolation\n\n\ud83d\udca1 **Pearl:** MaRRoW - M-shaped in V1 = Right. Isolated RBBB can be benign. New LBBB is ALWAYS significant.',
+    summary:'**Case Complete: Right Bundle Branch Block**\n\n\u2022 Rate: ~75, NSR\n\u2022 QRS: Wide (>120ms)\n\u2022 V1: rsR\' pattern\n\u2022 I, V5, V6: Wide slurred S waves\n\u2022 Dx: RBBB\n\u2022 Clinical: Can be normal in isolation\n\n**Pearl:** MaRRoW - M-shaped in V1 = Right. Isolated RBBB can be benign. New LBBB is ALWAYS significant.',
     steps:[
       {prompt:'Last case. 55-year-old man - routine pre-op EKG. Asymptomatic. No cardiac history.\n\nGo.',
         check:function(i){var l=i.toLowerCase();var rt=/7[0-9]|80/.test(l);var rh=/sinus|regular|nsr|normal/.test(l);return rt&&rh?'y':rt||rh?'p':'n'},
@@ -182,7 +182,7 @@ var CASES=[
         n:'MaRRoW. M-shaped in V1 = R for Right. What\'s the diagnosis?',give:'Right bundle branch block - RBBB.'},
       {prompt:'Clinical question. Pre-op EKG, asymptomatic 55-year-old. How worried are you?',
         check:function(i){return/normal|benign|not.?worr|okay|no.?concern|proceed|fine|variant/.test(i.toLowerCase())?'y':/worr|significant|delay|cancel/.test(i.toLowerCase())?'p':'n'},
-        y:'Isolated RBBB, asymptomatic - often a normal variant. Surgery proceeds.\n\n\ud83c\udf89 Nice work. All cases complete!',
+        y:'Isolated RBBB, asymptomatic - often a normal variant. Surgery proceeds.\n\nNice work. All cases complete!',
         p:'Is RBBB always pathologic? Does it carry the same weight as LBBB?',
         n:'Isolated RBBB in a healthy patient - should this delay surgery?',
         give:'Isolated RBBB can be completely normal. Unlike new LBBB (always significant), RBBB alone doesn\'t necessarily indicate pathology.'},
@@ -1541,23 +1541,6 @@ var EXPLAIN_BY_LABEL = {
 };
 
 // ================================================================
-// ATLAS RESPONSE BANK
-// ================================================================
-var ATLAS_BANK=[
-  {k:['p wave','p-wave','atrial'],r:"The **P wave** represents atrial depolarization.\n\n\u2022 Upright in Lead II, inverted in aVR\n\u2022 Duration < 0.12s, Amplitude < 2.5mm (Lead II)\n\u2022 Absent \u2192 AFib\n\u2022 Peaked \u2192 RAE\n\u2022 Wide/notched \u2192 LAE"},
-  {k:['qrs','ventricular depol','bundle branch'],r:"The **QRS complex** = ventricular depolarization.\n\n\u2022 Normal: 0.06\u20130.10s\n\u2022 Wide (>0.12s) \u2192 BBB or ventricular origin\n\u2022 RBBB: rsR' in V1, wide S in I/V6\n\u2022 LBBB: broad R in I/V5/V6, deep S in V1"},
-  {k:['st segment','st elev','st depr','stemi','ischemia'],r:"The **ST segment** = early ventricular repolarization.\n\n\u2022 **Elevation** \u22651mm in 2+ contiguous leads \u2192 STEMI\n\u2022 **Depression** \u2192 ischemia, reciprocal changes, digitalis\n\u2022 Reciprocal changes help confirm STEMI vs pericarditis\n\u2022 Always correlate with clinical presentation!"},
-  {k:['t wave','repolar','t-wave'],r:"The **T wave** = ventricular repolarization.\n\n\u2022 Normally upright in I, II, V3-V6\n\u2022 Hyperacute (tall, peaked) \u2192 early MI or hyperkalemia\n\u2022 Inversions \u2192 ischemia, strain, or normal variant\n\u2022 Wellens: deep symmetric inversions V2-V3 = critical LAD stenosis"},
-  {k:['pr interval','pr-interval','av node','first degree'],r:"**PR interval** = P onset to QRS onset.\n\n\u2022 Normal: 0.12\u20130.20s (3\u20135 small boxes)\n\u2022 Prolonged \u2192 1st degree AV block\n\u2022 Short (<0.12s) \u2192 WPW or junctional\n\u2022 Variable \u2192 2nd/3rd degree block"},
-  {k:['rate','heart rate','calculate','bpm'],r:"**Heart rate calculation:**\n\n1. **300 method** (regular): 300 \u00f7 large boxes between R-R\n2. **1500 method** (precise): 1500 \u00f7 small boxes\n3. **6-second method** (irregular): R waves in 30 large boxes \u00d7 10\n\n\ud83d\udccf Try the caliper tool to measure R-R intervals!"},
-  {k:['axis','deviation','lad','rad'],r:"**Quick axis:**\n\n\u2022 I \u2b06 + aVF \u2b06 \u2192 **Normal** (0\u00b0 to +90\u00b0)\n\u2022 I \u2b06 + aVF \u2b07 \u2192 **LAD**\n\u2022 I \u2b07 + aVF \u2b06 \u2192 **RAD**\n\u2022 Both \u2b07 \u2192 **Extreme**\n\nLAD causes: LAFB, inferior MI\nRAD causes: RVH, PE, lateral MI"},
-  {k:['qt','qtc','long qt'],r:"**QT interval** = total ventricular electrical activity.\n\n\u2022 Correct for HR \u2192 QTc (Bazett: QT \u00f7 \u221aRR)\n\u2022 Normal QTc: <0.44s (men), <0.46s (women)\n\u2022 Prolonged \u2192 Torsades risk\n\u2022 Causes: drugs, \u2193K, \u2193Mg, \u2193Ca, congenital"},
-  {k:['afib','atrial fib','a-fib','fibrillation'],r:"**Atrial Fibrillation:**\n\n\u2022 Irregularly irregular rhythm\n\u2022 No organized P waves \u2192 fibrillatory baseline\n\u2022 Usually narrow QRS (unless aberrant conduction)\n\u2022 Most common sustained arrhythmia\n\u2022 RVR = rate >100; controlled = rate <100\n\u2022 Management: rate vs rhythm control + anticoagulation"},
-  {k:['rbbb','right bundle','marrow'],r:"**RBBB** (Right Bundle Branch Block):\n\n\u2022 QRS >120ms\n\u2022 rsR' in V1 (rabbit ears)\n\u2022 Wide S in I, V5, V6\n\u2022 Mnemonic: **MaRRoW** - M in V1 = Right\n\u2022 Can be normal finding\n\u2022 Unlike LBBB, not always pathologic"},
-  {k:['reciproc','mirror'],r:"**Reciprocal changes** = ST depression in leads opposite to ST elevation.\n\n\u2022 Increase specificity for STEMI\n\u2022 Help localize culprit vessel\n\u2022 Distinguish STEMI from pericarditis\n\u2022 Pericarditis: diffuse elevation, NO reciprocal changes\n\u2022 STEMI: territorial elevation WITH reciprocal depression"},
-];
-
-// ================================================================
 // WAVEFORM GENERATION
 // ================================================================
 var G=function(t,a,c,w){return a*Math.exp(-((t-c)*(t-c))/(2*w*w));};
@@ -1707,51 +1690,77 @@ var ST={
   rInput:{flex:1,padding:'10px 14px',border:'1px solid var(--line)',borderRadius:8,fontSize:13,outline:'none',background:'var(--surface)',color:'var(--ink)'},
   rSend:{padding:'10px 18px',background:'var(--green)',color:'#fff',border:'none',borderRadius:8,fontWeight:700,cursor:'pointer',fontSize:16},
 
-  atlasWrap:{position:'fixed',bottom:28,left:28,zIndex:9999},
-  heartBtn:{
-    width:54,height:54,borderRadius:'50%',border:'1px solid var(--green-deep)',cursor:'pointer',
-    background:'var(--green)',color:'#fff',
-    boxShadow:'0 4px 18px rgba(67,82,57,0.32)',
-    display:'flex',alignItems:'center',justifyContent:'center',
-    transition:'all 0.2s',
-  },
-  heartBtnActive:{
-    background:'var(--green-deep)',transform:'scale(1.05)',
-  },
-
-  atlasBubble:{
-    position:'absolute',bottom:66,left:-10,width:260,
-    background:'var(--surface)',borderRadius:12,padding:'16px 18px',border:'1px solid var(--line)',
-    boxShadow:'0 8px 28px rgba(60,50,30,0.16)',animation:'fadeSlideIn 0.4s ease-out',
-  },
-  bubbleX:{position:'absolute',top:8,right:10,background:'none',border:'none',cursor:'pointer',fontSize:16,color:'var(--ink-faint)'},
-  bubbleTitle:{fontSize:14.5,color:'var(--ink)',marginBottom:4,fontWeight:600},
-  bubbleText:{fontSize:13,color:'var(--ink-soft)',lineHeight:1.5},
-  bubbleArrow:{
-    position:'absolute',bottom:-8,left:26,width:0,height:0,
-    borderLeft:'8px solid transparent',borderRight:'8px solid transparent',borderTop:'8px solid var(--surface)',
-  },
-
-  atlasPopup:{
-    position:'fixed',bottom:94,left:28,width:380,height:480,
-    background:'var(--surface)',borderRadius:14,overflow:'hidden',border:'1px solid var(--line)',
-    boxShadow:'0 12px 40px rgba(60,50,30,0.2)',
-    display:'flex',flexDirection:'column',zIndex:9998,animation:'fadeSlideIn 0.3s ease-out',
-  },
-  apHead:{padding:'14px 18px',background:'var(--green)',color:'#fff',display:'flex',justifyContent:'space-between',alignItems:'center'},
-  apTitle:{fontFamily:'var(--serif)',fontSize:15,fontWeight:500},
-  apSub:{fontSize:11,opacity:0.9,marginTop:1},
-  apX:{background:'rgba(255,255,255,0.22)',border:'none',color:'#fff',width:28,height:28,borderRadius:'50%',cursor:'pointer',fontSize:14,display:'flex',alignItems:'center',justifyContent:'center'},
-  apMsgs:{flex:1,overflowY:'auto',padding:'14px',display:'flex',flexDirection:'column',gap:10,background:'var(--surface-2)'},
-  apMsg:{borderRadius:10,padding:'10px 14px',maxWidth:'92%',lineHeight:1.5,fontSize:12.5},
-  apMsgU:{background:'var(--green-soft)',alignSelf:'flex-end',borderBottomRightRadius:4},
-  apMsgAI:{background:'var(--surface)',alignSelf:'flex-start',border:'1px solid var(--line)',borderBottomLeftRadius:4},
-  apMsgLabel:{fontSize:9,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:4},
-  apMsgText:{color:'var(--ink)',lineHeight:1.6},
-  apInputWrap:{display:'flex',gap:8,padding:'12px 14px',borderTop:'1px solid var(--line)',background:'var(--surface)'},
-  apInput:{flex:1,padding:'10px 14px',border:'1px solid var(--line)',borderRadius:8,fontSize:13,outline:'none',background:'var(--surface)',color:'var(--ink)'},
-  apSend:{padding:'10px 16px',background:'var(--green)',color:'#fff',border:'none',borderRadius:8,fontWeight:600,cursor:'pointer',fontSize:13},
 };
+
+// ================================================================
+// READER - guided MCQ walkthrough builder
+// Derives a rate -> rhythm -> atrial-activity -> diagnosis walkthrough from a
+// case's own data (no AI, no free text). Correct answers come from the case's
+// waveform flags and measured rate, so every case works out of the box.
+// ================================================================
+function _readerShuffle(arr,seed){
+  var a=arr.slice(),s=(seed*9301+49297)%233280;
+  for(var i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function _readerPearl(c){
+  var pearl='';
+  if(c.summary){var parts=c.summary.split('Pearl:');if(parts.length>1)pearl=parts[1].replace(/^[\s*]+/,'').trim();}
+  return c.dxLabel+'. '+(pearl||('This tracing is '+c.dxLabel+'.'));
+}
+function buildReaderSteps(c,idx,bpm){
+  var p=(c.params&&c.params['II'])||{};
+  var irregular=!!(p.irregular||p.fib||p.dropEvery);
+  var steps=[];
+  // 1. Rate
+  var bucket=bpm>0?(bpm<60?0:(bpm>100?2:1)):1;
+  var bword=['bradycardia','a normal rate','tachycardia'][bucket];
+  steps.push({
+    q:'Rate. Count the QRS complexes along the rhythm strip. What is the ventricular rate?',
+    options:['Bradycardia (under 60/min)','Normal rate (60-100/min)','Tachycardia (over 100/min)'],
+    correct:bucket,
+    explain:'Counting the QRS complexes across the 10-second rhythm strip gives about '+(bpm||'?')+'/min - '+bword+'. Tip: for a regular rhythm, 300 divided by the number of large boxes between two R waves gives the rate; for an irregular one, count the beats in a 6-second strip and multiply by 10.'
+  });
+  // 2. Regularity
+  steps.push({
+    q:'Rhythm. Are the R-R intervals regular or irregular?',
+    options:['Regular','Irregular'],
+    correct:irregular?1:0,
+    explain:irregular
+      ?'The R-R intervals vary, so the rhythm is irregular. Next, decide whether it is irregularly irregular (no pattern at all - think atrial fibrillation) or regularly irregular (a repeating pattern - think grouped beating or a dropped beat).'
+      :'The R-R intervals are consistent, so the rhythm is regular. A regular rhythm is what lets you use the 300 method to pin the rate down precisely.'
+  });
+  // 3. Atrial activity / P waves
+  var pw=p.pCyc?3:(p.flutter?2:((p.fib||p.noP)?1:0));
+  steps.push({
+    q:'Atrial activity. Look at the baseline just before each QRS. What do you see?',
+    options:[
+      'A normal P wave before every QRS (sinus)',
+      'No organized P waves',
+      'Sawtooth flutter waves',
+      'P waves marching independently of the QRS'
+    ],
+    correct:pw,
+    explain:[
+      'An upright P before every QRS with a steady PR is a sinus mechanism - the sinoatrial node is driving the heart.',
+      'No organized P waves. A chaotic (fibrillatory) baseline points to atrial fibrillation; a flat baseline with no P suggests a junctional or ventricular origin.',
+      'A continuous sawtooth of flutter (F) waves at about 300/min is atrial flutter - best seen in the inferior leads and V1.',
+      'P waves that march out at their own rate, unrelated to the QRS, mean AV dissociation - the hallmark of complete (third-degree) heart block.'
+    ][pw]
+  });
+  // 4. Diagnosis
+  var seen={},others=[];
+  CASES.forEach(function(cc){if(cc.dxLabel!==c.dxLabel&&!seen[cc.dxLabel]){seen[cc.dxLabel]=1;others.push(cc.dxLabel);}});
+  var distract=_readerShuffle(others,idx+1).slice(0,3);
+  var opts=_readerShuffle(distract.concat([c.dxLabel]),idx+7);
+  steps.push({
+    q:'Putting it together. Given the rate, the rhythm, and the changes across the 12 leads, what is the most likely diagnosis?',
+    options:opts,
+    correct:opts.indexOf(c.dxLabel),
+    explain:_readerPearl(c)
+  });
+  return steps;
+}
 
 // ================================================================
 // MAIN COMPONENT
@@ -1767,17 +1776,12 @@ function EKGViewer(props) {
   var _s7=useState(null);var hover=_s7[0],setHover=_s7[1];
 
   var _s8=useState(0);var cIdx=_s8[0],setCIdx=_s8[1];
-  var _s9=useState([]);var rMsgs=_s9[0],setRMsgs=_s9[1];
-  var _s10=useState(0);var rStep=_s10[0],setRStep=_s10[1];
-  var _s11=useState('');var rInput=_s11[0],setRInput=_s11[1];
-  var _s12=useState(0);var wrongCt=_s12[0],setWrongCt=_s12[1];
+  // READER: guided MCQ walkthrough of the current case (rate -> rhythm -> read -> Dx)
+  var _s10=useState(0);var rStep=_s10[0],setRStep=_s10[1];   // current question index
+  var _s11=useState(-1);var rSel=_s11[0],setRSel=_s11[1];    // chosen option (-1 = unanswered)
+  var _s12=useState(false);var rDone=_s12[0],setRDone=_s12[1]; // walkthrough complete
 
-  var _s13=useState(false);var atlasOpen=_s13[0],setAtlasOpen=_s13[1];
-  var _s14=useState(true);var atlasTip=_s14[0],setAtlasTip=_s14[1];
   var _sex=useState(false);var explainOn=_sex[0],setExplainOn=_sex[1];
-  var _s15=useState([{role:'ai',text:"Hi! I'm **ATLAS**, your EKG learning assistant.\n\nAsk me about any concept - P waves, QRS, ST segments, axis, rate, intervals, rhythms, anything.\n\nI'm always here. Just click me anytime!"}]);
-  var aMsgs=_s15[0],setAMsgs=_s15[1];
-  var _s16=useState('');var aInput=_s16[0],setAInput=_s16[1];
 
   // Exam mode state
   var _x1=useState([]);var examOrder=_x1[0],setExamOrder=_x1[1];
@@ -1796,20 +1800,11 @@ function EKGViewer(props) {
   var _xt=useState(90);var examSecsPer=_xt[0],setExamSecsPer=_xt[1];
 
   var svgRef=useRef(null);
-  var rEndRef=useRef(null);
-  var aEndRef=useRef(null);
   var pendingExplainRef=useRef(null); // case idx to auto-open Explain on after a jump
 
+  // Reset the guided read when the case (or mode) changes.
   useEffect(function(){
-    if(atlasTip){var t=setTimeout(function(){setAtlasTip(false);},8000);return function(){clearTimeout(t);};}
-  },[atlasTip]);
-
-  useEffect(function(){
-    if(mode==='practice'){
-      var c=CASES[cIdx];
-      setRMsgs([{role:'r',text:c.steps[0].prompt}]);
-      setRStep(0);setWrongCt(0);setRInput('');
-    }
+    if(mode==='practice'){setRStep(0);setRSel(-1);setRDone(false);}
   },[mode,cIdx]);
 
   // The case whose explain overlay is active (Cases mode only).
@@ -1881,15 +1876,15 @@ function EKGViewer(props) {
     }
   },[examDone]);
 
-  // Completing a case in practice clears its missed-in-exam flag
+  // Completing the guided read in practice clears its missed-in-exam flag
   useEffect(function(){
-    if(mode==='practice'&&rStep>=CASES[cIdx].steps.length){
+    if(mode==='practice'&&rDone){
       setMissed(function(prev){
         if(prev.indexOf(cIdx)===-1)return prev;
         var next=prev.filter(function(i){return i!==cIdx;});saveMissed(next);return next;
       });
     }
-  },[mode,rStep,cIdx]);
+  },[mode,rDone,cIdx]);
 
   var curParams=mode==='teaching'?TEACH:(mode==='exam'?(examOrder.length?CASES[examOrder[examIdx]].params:TEACH):CASES[cIdx].params);
 
@@ -1944,54 +1939,28 @@ function EKGViewer(props) {
     setCalPts(function(prev){return prev.length>=2?[pt]:prev.concat([pt]);});
   },[tool,getSVG]);
 
-  var sendAtlas=useCallback(function(){
-    var t=aInput.trim();if(!t)return;
-    var um={role:'user',text:t};
-    var lower=t.toLowerCase();
-    var resp="Great question! Try asking about specific waves (P wave, QRS, T wave), intervals (PR, QT), segments (ST segment), or concepts (rate, axis, rhythm, AFib, RBBB). I know a lot!";
-    for(var i=0;i<ATLAS_BANK.length;i++){
-      var item=ATLAS_BANK[i];var found=false;
-      for(var j=0;j<item.k.length;j++){if(lower.indexOf(item.k[j])!==-1){found=true;break;}}
-      if(found){resp=item.r;break;}
-    }
-    setAMsgs(function(prev){return prev.concat([um,{role:'ai',text:resp}]);});
-    setAInput('');
-    setTimeout(function(){if(aEndRef.current)aEndRef.current.scrollIntoView({behavior:'smooth'});},100);
-  },[aInput]);
+  // Measure the ventricular rate directly off the rendered rhythm strip by
+  // counting QRS complexes (steepest-slope events), so it is correct for both
+  // regular and irregular rhythms and matches what the student sees.
+  var readerBpm=useMemo(function(){
+    var pts=wf.main.rhythm;
+    if(!pts||pts.length<3)return 0;
+    var dur=pts[pts.length-1][0],maxS=0,sl=[];
+    for(var i=1;i<pts.length;i++){var s=Math.abs(pts[i][1]-pts[i-1][1]);sl.push(s);if(s>maxS)maxS=s;}
+    if(maxS<=0)return 0;
+    var thr=maxS*0.45,refr=0.22,last=-2,n=0;
+    for(var k=1;k<pts.length;k++){if(sl[k-1]>thr){var t=pts[k][0];if(t-last>refr){n++;last=t;}}}
+    return dur>0?Math.round(n/dur*60):0;
+  },[wf]);
 
-  var sendReader=useCallback(function(){
-    var t=rInput.trim();if(!t)return;
-    var c=CASES[cIdx];
-    var step=c.steps[rStep];
-    var newMsgs=rMsgs.concat([{role:'u',text:t}]);
+  var readerSteps=useMemo(function(){return buildReaderSteps(CASES[cIdx],cIdx,readerBpm);},[cIdx,readerBpm]);
 
-    if(!step){
-      newMsgs.push({role:'r',text:"We've covered this case. Select another case above, or ask ATLAS if you have concept questions!"});
-      setRMsgs(newMsgs);setRInput('');return;
-    }
-
-    var result=step.check(t);
-    var shouldGive=wrongCt>=1&&result!=='y';
-
-    if(result==='y'||shouldGive){
-      var fb=shouldGive?(step.give||step.y):step.y;
-      newMsgs.push({role:'r',text:fb});
-      var nextIdx=rStep+1;
-      if(nextIdx<c.steps.length){
-        newMsgs.push({role:'r',text:c.steps[nextIdx].prompt});
-      }else{
-        newMsgs.push({role:'r',text:c.summary});
-      }
-      setRStep(nextIdx);setWrongCt(0);
-    }else{
-      var fb2=result==='p'?(step.p||step.n):step.n;
-      newMsgs.push({role:'r',text:fb2});
-      setWrongCt(function(w){return w+1;});
-    }
-
-    setRMsgs(newMsgs);setRInput('');
-    setTimeout(function(){if(rEndRef.current)rEndRef.current.scrollIntoView({behavior:'smooth'});},100);
-  },[rInput,cIdx,rStep,rMsgs,wrongCt]);
+  var answerReader=function(i){if(rSel!==-1)return;setRSel(i);};
+  var nextReader=function(){
+    if(rStep+1>=readerSteps.length){setRDone(true);}
+    else{setRStep(rStep+1);setRSel(-1);}
+  };
+  var restartReader=function(){setRStep(0);setRSel(-1);setRDone(false);};
 
   // ─── SVG EKG Renderer ───
   var renderEKG=function(){
@@ -2236,7 +2205,7 @@ function EKGViewer(props) {
           <div style={ST.statusBar}>
             {tool==='caliper'&&<span style={{color:'#0066cc'}}>Click two points to measure</span>}
             {tool!=='caliper'&&!hover&&mode==='teaching'&&<span style={{color:'#999'}}>Hover over waveforms to identify components &bull; Use toolbar for tools</span>}
-            {tool!=='caliper'&&mode==='practice'&&!hover&&<span style={{color:'#999'}}>Use calipers to measure intervals &bull; Discuss findings with READER &rarr;</span>}
+            {tool!=='caliper'&&mode==='practice'&&!hover&&<span style={{color:'#999'}}>Use calipers to measure intervals &bull; Work through the read with READER &rarr;</span>}
             {hover&&<span style={{color:hover.seg.color}}><strong>{hover.seg.label}</strong> - {hover.seg.desc}</span>}
             {showComp&&<span style={{color:'#1976d2',marginLeft:16}}>Blue dashed = normal</span>}
           </div>
@@ -2259,12 +2228,10 @@ function EKGViewer(props) {
             <div style={ST.rHead}>
               <div>
                 <div style={ST.rHeadTitle}>READER</div>
-                <div style={ST.rHeadSub}>EKG Interpretation Tutor</div>
+                <div style={ST.rHeadSub}>Guided EKG read</div>
               </div>
               <div style={ST.rProgress}>
-                {rStep<CASES[cIdx].steps.length
-                  ?'Step '+(rStep+1)+'/'+CASES[cIdx].steps.length
-                  :'\u2705 Complete'}
+                {rDone?'\u2713 Complete':'Step '+(rStep+1)+'/'+readerSteps.length}
               </div>
             </div>
 
@@ -2293,24 +2260,72 @@ function EKGViewer(props) {
             </div>
 
             <div style={ST.rMsgs}>
-              {rMsgs.map(function(m,i){return(
-                <div key={i} style={Object.assign({},ST.rMsg,m.role==='u'?ST.rMsgU:ST.rMsgR)}>
-                  {m.role!=='u'&&<div style={ST.rMsgLabel}>READER</div>}
-                  {m.role==='u'&&<div style={Object.assign({},ST.rMsgLabel,{color:'#1565c0'})}>You</div>}
-                  <div style={ST.rMsgText}>{renderMd(m.text)}</div>
-                </div>
-              );})}
-              <div ref={rEndRef}/>
-            </div>
-
-            <div style={ST.rInputWrap}>
-              <div style={ST.rInputRow}>
-                <input value={rInput} onChange={function(e){setRInput(e.target.value);}}
-                  onKeyDown={function(e){if(e.key==='Enter')sendReader();}}
-                  placeholder="Type your answer..."
-                  style={ST.rInput}/>
-                <button onClick={sendReader} style={ST.rSend}>&rarr;</button>
-              </div>
+              {(function(){
+                var TAGS=['Rate','Rhythm','Atrial activity','Diagnosis'];
+                if(rDone){
+                  return(
+                    <div style={{display:'flex',flexDirection:'column',gap:12}}>
+                      <div style={{padding:'12px 14px',borderRadius:10,background:'#eef3e8',border:'1px solid #bcd0a8'}}>
+                        <div style={{fontSize:11,fontWeight:700,color:'var(--green-deep)',textTransform:'uppercase',letterSpacing:'0.5px'}}>Read complete</div>
+                        <div style={{fontSize:15,fontWeight:700,color:'var(--ink)',marginTop:4}}>{CASES[cIdx].dxLabel}</div>
+                      </div>
+                      <div style={ST.rMsgText}>{renderMd(CASES[cIdx].summary)}</div>
+                      <button onClick={restartReader} style={{padding:'11px 0',border:'1px solid var(--line)',borderRadius:9,background:'var(--surface)',color:'var(--ink)',fontWeight:700,cursor:'pointer',fontSize:13}}>Read it again</button>
+                      <div style={{fontSize:12,color:'var(--ink-faint)',textAlign:'center'}}>Pick another case above to keep practicing.</div>
+                    </div>
+                  );
+                }
+                var step=readerSteps[rStep];
+                var answered=rSel!==-1;
+                return(
+                  <div style={{display:'flex',flexDirection:'column',gap:10}}>
+                    {/* Established findings so far */}
+                    {readerSteps.slice(0,rStep).map(function(s,i){return(
+                      <div key={i} style={{display:'flex',gap:8,alignItems:'flex-start',padding:'8px 12px',borderRadius:8,background:'var(--surface)',border:'1px solid var(--line-soft)'}}>
+                        <span style={{color:'var(--green)',fontWeight:700,fontSize:13,flexShrink:0}}>&#10003;</span>
+                        <div style={{minWidth:0}}>
+                          <div style={{fontSize:10,fontWeight:700,color:'var(--ink-faint)',textTransform:'uppercase',letterSpacing:'0.5px'}}>{TAGS[i]}</div>
+                          <div style={{fontSize:12.5,color:'var(--ink)',fontWeight:600,lineHeight:1.35}}>{s.options[s.correct]}</div>
+                        </div>
+                      </div>
+                    );})}
+                    {/* Active question */}
+                    <div style={{padding:'12px 14px',borderRadius:10,background:'var(--surface)',border:'1px solid var(--line)'}}>
+                      <div style={{fontSize:10,fontWeight:700,color:'var(--green)',textTransform:'uppercase',letterSpacing:'0.5px',marginBottom:6}}>Step {rStep+1} of {readerSteps.length} &middot; {TAGS[rStep]}</div>
+                      <div style={{fontSize:13.5,color:'var(--ink)',fontWeight:600,lineHeight:1.45,marginBottom:10}}>{step.q}</div>
+                      <div style={{display:'flex',flexDirection:'column',gap:7}}>
+                        {step.options.map(function(opt,i){
+                          var isCorrect=i===step.correct,isChosen=i===rSel;
+                          var bg='var(--surface)',bd='var(--line)',col='var(--ink)';
+                          if(answered){
+                            if(isCorrect){bg='#eef3e8';bd='#bcd0a8';col='var(--green-deep)';}
+                            else if(isChosen){bg='#f9ece8';bd='#e0b3a6';col='#b5482e';}
+                          }
+                          return(
+                            <button key={i} onClick={function(){answerReader(i);}} disabled={answered}
+                              style={{textAlign:'left',padding:'9px 12px',borderRadius:8,border:'1.5px solid '+bd,background:bg,color:col,cursor:answered?'default':'pointer',fontSize:12.5,fontWeight:(answered&&(isCorrect||isChosen))?700:500,lineHeight:1.4,display:'flex',gap:8,alignItems:'center'}}>
+                              <span style={{fontWeight:700,opacity:0.5,flexShrink:0}}>{String.fromCharCode(65+i)}</span>
+                              <span>{opt}</span>
+                              {answered&&isCorrect&&<span style={{marginLeft:'auto',color:'var(--green)',flexShrink:0}}>&#10003;</span>}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {answered&&(
+                        <div style={{marginTop:10,padding:'10px 12px',borderRadius:8,background:rSel===step.correct?'#eef3e8':'#f6efe3',border:'1px solid '+(rSel===step.correct?'#bcd0a8':'#e6d3ad')}}>
+                          <span style={{fontSize:12.5,fontWeight:700,color:rSel===step.correct?'var(--green-deep)':'#8a6d2f'}}>{rSel===step.correct?'Correct. ':'Not quite. '}</span>
+                          <span style={{fontSize:12.5,color:'var(--ink)',lineHeight:1.55}}>{step.explain}</span>
+                        </div>
+                      )}
+                    </div>
+                    {answered&&(
+                      <button onClick={nextReader} style={{padding:'11px 0',border:'none',borderRadius:9,background:'var(--green)',color:'#fff',fontWeight:700,cursor:'pointer',fontSize:13.5}}>
+                        {rStep+1>=readerSteps.length?'Finish read':'Next step →'}
+                      </button>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
           </div>
         )}
@@ -2388,7 +2403,7 @@ function EKGViewer(props) {
                   {examFeedback&&(
                     <div style={{padding:'12px 14px',borderRadius:10,background:examFeedback.ok?'#e8f5e9':'#ffebee',border:'1px solid '+(examFeedback.ok?'#a5d6a7':'#ef9a9a')}}>
                       <div style={{fontWeight:700,fontSize:13,color:examFeedback.ok?'#2e7d32':'#c62828'}}>
-                        {examFeedback.ok?'\u2713 Correct':examFeedback.timedOut?'\u23f1 Time\u2019s up':'\u2717 Not quite'}
+                        {examFeedback.ok?'\u2713 Correct':examFeedback.timedOut?'Time\u2019s up':'\u2717 Not quite'}
                       </div>
                       <div style={{fontSize:12.5,color:'#555',marginTop:4}}>Answer: <b>{examFeedback.label}</b></div>
                     </div>
@@ -2418,7 +2433,7 @@ function EKGViewer(props) {
                 </div>
                 {examAnswers.map(function(a,i){return(
                   <div key={i} style={{display:'flex',alignItems:'center',gap:10,padding:'9px 12px',borderRadius:9,background:'#fff',border:'1px solid #e5e7eb'}}>
-                    <span style={{fontSize:15,color:a.ok?'#2e7d32':'#c62828',flexShrink:0}}>{a.ok?'\u2713':a.timedOut?'\u23f1':'\u2717'}</span>
+                    <span style={{fontSize:15,color:a.ok?'#2e7d32':'#c62828',flexShrink:0}}>{a.ok?'\u2713':a.timedOut?'\u2013':'\u2717'}</span>
                     <div style={{minWidth:0,flex:1}}>
                       <div style={{fontSize:12.5,fontWeight:600,color:'#24292f'}}>{CASES[a.caseIdx].dxLabel}</div>
                       <div style={{fontSize:11,color:'#8b949e'}}>{CASES[a.caseIdx].title}{a.ok?'':' \u2022 flagged for review'}</div>
@@ -2446,54 +2461,8 @@ function EKGViewer(props) {
         )}
       </div>
 
-      {/* ATLAS HEART */}
-      <div style={ST.atlasWrap}>
-        {atlasTip&&(
-          <div style={ST.atlasBubble}>
-            <button onClick={function(){setAtlasTip(false);}} style={ST.bubbleX}>&times;</button>
-            <div style={ST.bubbleTitle}>Hi! I'm <b>ATLAS</b>!</div>
-            <div style={ST.bubbleText}>I'm here whenever you have questions about EKG concepts. Click me anytime!</div>
-            <div style={ST.bubbleArrow}/>
-          </div>
-        )}
-        <button onClick={function(){setAtlasOpen(function(o){return!o;});setAtlasTip(false);}} title="Ask ATLAS"
-          style={Object.assign({},ST.heartBtn,atlasOpen?ST.heartBtnActive:{})}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12h4l2-6 4 12 2.5-7 1.5 3H22"/></svg>
-        </button>
-      </div>
-
-      {/* ATLAS POPUP */}
-      {atlasOpen&&(
-        <div style={ST.atlasPopup}>
-          <div style={ST.apHead}>
-            <div>
-              <div style={ST.apTitle}>ATLAS</div>
-              <div style={ST.apSub}>Learning Assistant - ask anything</div>
-            </div>
-            <button onClick={function(){setAtlasOpen(false);}} style={ST.apX}>&times;</button>
-          </div>
-          <div style={ST.apMsgs}>
-            {aMsgs.map(function(m,i){return(
-              <div key={i} style={Object.assign({},ST.apMsg,m.role==='user'?ST.apMsgU:ST.apMsgAI)}>
-                {m.role!=='user'&&<div style={Object.assign({},ST.apMsgLabel,{color:'#1565c0'})}>ATLAS</div>}
-                {m.role==='user'&&<div style={Object.assign({},ST.apMsgLabel,{color:'#555'})}>You</div>}
-                <div style={ST.apMsgText}>{renderMd(m.text)}</div>
-              </div>
-            );})}
-            <div ref={aEndRef}/>
-          </div>
-          <div style={ST.apInputWrap}>
-            <input value={aInput} onChange={function(e){setAInput(e.target.value);}}
-              onKeyDown={function(e){if(e.key==='Enter')sendAtlas();}}
-              placeholder="Ask about P waves, axis, ST changes..."
-              style={ST.apInput}/>
-            <button onClick={sendAtlas} style={ST.apSend}>Send</button>
-          </div>
-        </div>
-      )}
-
       {/* INJECTED KEYFRAMES */}
-      <style>{'@keyframes ekgPulse{0%,100%{transform:scale(1);box-shadow:0 4px 20px rgba(220,40,40,0.35)}50%{transform:scale(1.08);box-shadow:0 4px 30px rgba(220,40,40,0.55)}}@keyframes fadeSlideIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}'}</style>
+      <style>{'@keyframes fadeSlideIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}'}</style>
     </div>
   );
 }
