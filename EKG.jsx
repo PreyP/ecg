@@ -1545,6 +1545,8 @@ var EXPLAIN_BY_LABEL = {
 // ================================================================
 var G=function(t,a,c,w){return a*Math.exp(-((t-c)*(t-c))/(2*w*w));};
 var Tri=function(t,a,c,h){var d=Math.abs(t-c);return d>=h?0:a*(1-d/h);};
+// Smoothstep (Hermite) - eases 0->1 with zero slope at both ends, no kinks.
+var Sstep=function(x){return x<=0?0:(x>=1?1:x*x*(3-2*x));};
 var _s=42;
 var sr=function(){_s=((_s*16807)%2147483647);return(_s-1)/2147483646;};
 
@@ -1578,8 +1580,11 @@ function genWave(params,lead,dur){
       v+=Tri(ct,p.r[0],p.r[1],p.r[2]);
       v+=Tri(ct,p.s[0],p.s[1],p.s[2]);
       if(p.rPrime)v+=Tri(ct,p.rPrime[0],p.rPrime[1],p.rPrime[2]);
-      if(p.stE){var a1=0.24,b1=0.33;if(ct>=a1&&ct<=b1)v+=p.stE*Math.sin(Math.PI*(ct-a1)/(b1-a1));}
-      if(p.stD){var a2=0.24,b2=0.33;if(ct>=a2&&ct<=b2)v+=p.stD*Math.sin(Math.PI*(ct-a2)/(b2-a2));}
+      // ST deviation as a smooth shelf: rises from the J point, holds across
+      // the ST segment, then eases back down under the T wave - so the segment
+      // blends into the T rather than dipping to baseline and notching.
+      var sta=(p.stE||0)+(p.stD||0);
+      if(sta){v+=sta*Sstep((ct-0.235)/0.05)*(1-Sstep((ct-0.42)/0.09));}
       v+=G(ct,p.t[0],p.t[1],p.t[2]);
     }
     // flutter: continuous sawtooth F waves (~300/min) on the baseline
