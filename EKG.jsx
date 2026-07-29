@@ -1545,6 +1545,11 @@ var EXPLAIN_BY_LABEL = {
 // ================================================================
 var G=function(t,a,c,w){return a*Math.exp(-((t-c)*(t-c))/(2*w*w));};
 var Tri=function(t,a,c,h){var d=Math.abs(t-c);return d>=h?0:a*(1-d/h);};
+// QRS deflections as smooth (Gaussian) spikes rather than triangles, so their
+// limbs meet the baseline without the sharp corner a triangle leaves at the
+// S-to-T transition. Width param is treated as a half-width; 0.5x maps it to a
+// comparable Gaussian sigma while keeping the peak crisp.
+var Spk=function(t,a,c,w){return G(t,a,c,w*0.5);};
 // Smoothstep (Hermite) - eases 0->1 with zero slope at both ends, no kinks.
 var Sstep=function(x){return x<=0?0:(x>=1?1:x*x*(3-2*x));};
 var _s=42;
@@ -1576,10 +1581,10 @@ function genWave(params,lead,dur){
     var v=0;
     if(!p.noP){var ctp=p.pCyc?(t%p.pCyc):ct;v+=G(ctp,p.p[0],p.p[1],p.p[2]);}
     if(!dropped){
-      v+=Tri(ct,p.q[0],p.q[1],p.q[2]);
-      v+=Tri(ct,p.r[0],p.r[1],p.r[2]);
-      v+=Tri(ct,p.s[0],p.s[1],p.s[2]);
-      if(p.rPrime)v+=Tri(ct,p.rPrime[0],p.rPrime[1],p.rPrime[2]);
+      v+=Spk(ct,p.q[0],p.q[1],p.q[2]);
+      v+=Spk(ct,p.r[0],p.r[1],p.r[2]);
+      v+=Spk(ct,p.s[0],p.s[1],p.s[2]);
+      if(p.rPrime)v+=Spk(ct,p.rPrime[0],p.rPrime[1],p.rPrime[2]);
       // ST deviation as a smooth shelf: rises from the J point, holds across
       // the ST segment, then eases back down under the T wave - so the segment
       // blends into the T rather than dipping to baseline and notching.
